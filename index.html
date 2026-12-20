@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yahya Ayyasy — Pendidikan Kimia &amp; Petani Gen Z</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .card-lift { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .card-lift:hover { transform: translateY(-4px); }
+    .modal-backdrop { background: rgba(6, 78, 59, 0.55); backdrop-filter: blur(4px); }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 9999px;
+      background: #059669;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 transition-colors duration-300">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-emerald-950 px-4 py-3 text-sm font-medium text-white shadow-xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-lime-400"></i>
+    <span id="toast-msg">Berhasil!</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/85 backdrop-blur-md dark:border-stone-800 dark:bg-stone-950/85">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#beranda" class="flex items-center gap-2.5 text-base font-bold tracking-tight">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-lime-300 shadow-sm">
+          <i data-lucide="sprout" class="h-5 w-5"></i>
+        </span>
+        <span>Yahya<span class="text-emerald-700 dark:text-lime-400">.labtani</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium text-stone-600 dark:text-stone-300 md:flex">
+        <a href="#beranda" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Beranda</a>
+        <a href="#dua-dunia" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Dua Dunia</a>
+        <a href="#proyek" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Proyek</a>
+        <a href="#berita" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Berita</a>
+        <a href="#lab-tanah" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Cek pH Tanah</a>
+        <a href="#kontak" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Ganti tema" class="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 dark:border-stone-800 dark:text-stone-300 dark:hover:bg-stone-800 transition">
+          <i data-lucide="moon" class="h-4 w-4 dark:hidden"></i>
+          <i data-lucide="sun" class="hidden h-4 w-4 dark:block"></i>
+        </button>
+        <button id="admin-toggle-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:border-emerald-600 hover:text-emerald-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 transition">
+          <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+          <span id="admin-toggle-label">Admin</span>
+        </button>
+        <a href="#kontak" class="hidden rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 transition sm:inline-flex">
+          Kolaborasi
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu" class="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 text-stone-700 dark:border-stone-800 dark:text-stone-200 md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-stone-200 bg-white px-4 py-3 dark:border-stone-800 dark:bg-stone-950 md:hidden">
+      <div class="flex flex-col gap-1.5 text-sm font-medium">
+        <a href="#beranda" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Beranda</a>
+        <a href="#dua-dunia" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Dua Dunia</a>
+        <a href="#proyek" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Proyek</a>
+        <a href="#berita" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Berita</a>
+        <a href="#lab-tanah" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Cek pH Tanah</a>
+        <a href="#kontak" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="beranda" class="relative overflow-hidden py-14 sm:py-20">
+      <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-lime-400/15 blur-3xl"></div>
+
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 dark:border-emerald-700/50 dark:bg-emerald-950/60 dark:text-lime-300">
+            <span class="h-2 w-2 rounded-full bg-lime-500"></span>
+            Pendidikan Kimia &times; Petani Gen Z
+          </div>
+
+          <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            Dari <span class="text-emerald-700 dark:text-lime-400">laboratorium kimia</span> langsung ke <span class="underline decoration-lime-400 decoration-4 underline-offset-4">lahan tani modern</span>.
+          </h1>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-stone-600 dark:text-stone-300 sm:text-lg">
+            Halo, saya <strong>Yahya Ayyasy</strong> — mahasiswa Pendidikan Kimia sekaligus petani Gen Z. Saya membagikan edukasi kimia yang mudah dipahami, eksperimen nutrisi tanah, dan dokumentasi bertani berbasis sains.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#proyek" class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-700/20 hover:bg-emerald-800 transition">
+              Jelajahi Karya &amp; Jurnal
+              <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#lab-tanah" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-800 hover:border-emerald-600 hover:text-emerald-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 transition">
+              <i data-lucide="test-tube-2" class="h-4 w-4"></i>
+              Coba Cek pH Tanah
+            </a>
+          </div>
+
+          <div class="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-stone-200 pt-6 dark:border-stone-800">
+            <div>
+              <p id="stat-projects" class="text-2xl font-extrabold text-emerald-700 dark:text-lime-400">6</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Proyek &amp; Jurnal</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-emerald-700 dark:text-lime-400">2</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Bidang Utama</p>
+            </div>
+            <div>
+              <p id="stat-likes" class="text-2xl font-extrabold text-emerald-700 dark:text-lime-400">0</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Apresiasi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Identity Emblem Card (SVG, ready to swap with real photo) -->
+        <div class="lg:col-span-5">
+          <div class="mx-auto max-w-sm rounded-3xl border border-stone-200 bg-white p-5 shadow-xl shadow-stone-200/70 dark:border-stone-800 dark:bg-stone-900 dark:shadow-none">
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-800 via-emerald-900 to-stone-950 p-8 text-center text-white">
+              <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-lime-400/20 blur-xl"></div>
+              <div id="hero-avatar-wrap" class="relative mx-auto mb-4 flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border border-white/15 bg-white/10 backdrop-blur-sm">
+                <!-- Combined Chemistry Flask + Sprout SVG -->
+                <svg class="h-16 w-16" viewBox="0 0 64 64" fill="none">
+                  <path d="M26 10h12M28 10v14l-13 24a4 4 0 0 0 3.5 6h27a4 4 0 0 0 3.5-6L36 24V10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M19.5 40c4-2 9 2 12.5 0s8.5-2 12.5 0l4.2 8a2.5 2.5 0 0 1-2.2 3.7H17.5a2.5 2.5 0 0 1-2.2-3.7l4.2-8Z" fill="#a3e635" fill-opacity="0.88"/>
+                  <path d="M32 39V22" stroke="#ecfccb" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M32 28c-6-1-9-6-9-11 5 0 9 3 9 11Z" fill="#a3e635"/>
+                  <path d="M32 25c6-1 9-5 9-10-5 0-9 3-9 10Z" fill="#4ade80"/>
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold">Yahya Ayyasy</h2>
+              <p class="mt-0.5 text-xs text-emerald-100">Kimia Edukasi &bull; Smart Farming Gen Z</p>
+              <div class="mt-4 flex flex-wrap justify-center gap-1.5 text-[11px]">
+                <span class="rounded-full bg-white/15 px-2.5 py-1 text-lime-200">pH Tanah</span>
+                <span class="rounded-full bg-white/15 px-2.5 py-1 text-lime-200">NPK</span>
+                <span class="rounded-full bg-white/15 px-2.5 py-1 text-lime-200">Motion Edu</span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between px-1 text-xs text-stone-500 dark:text-stone-400">
+              <span>Status: Aktif berkarya &amp; bertani</span>
+              <span class="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-lime-400">
+                <i data-lucide="map-pin" class="h-3.5 w-3.5"></i> Indonesia
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dua Dunia -->
+    <section id="dua-dunia" class="border-t border-stone-200/80 bg-white py-14 dark:border-stone-800/80 dark:bg-stone-900/40 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-10 max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Dua Dunia, Satu Misi</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Sains kimia bertemu praktik lapangan</h2>
+          <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">Bertani bukan cuma soal mencangkul, dan kimia bukan cuma rumus di papan tulis.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <!-- Card 1: Pendidikan Kimia -->
+          <div class="card-lift rounded-3xl border border-emerald-200/80 bg-emerald-50/50 p-7 dark:border-emerald-900/60 dark:bg-emerald-950/20">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-sm">
+              <i data-lucide="flask-conical" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-xl font-bold">Pendidikan Kimia</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+              Menyederhanakan konsep kimia dasar jadi video animasi, infografis, dan modul ajar agar pelajar lebih cepat paham.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-stone-700 dark:text-stone-200">
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-600 dark:text-lime-400"></i> Video motion graphics materi kimia (ikatan ion, asam-basa)</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-600 dark:text-lime-400"></i> Slide presentasi &amp; LKPD visual interaktif</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-600 dark:text-lime-400"></i> Eksperimen sederhana berbasis bahan sekitar</li>
+            </ul>
+          </div>
+
+          <!-- Card 2: Petani Gen Z -->
+          <div class="card-lift rounded-3xl border border-lime-300/70 bg-lime-50/60 p-7 dark:border-lime-900/60 dark:bg-lime-950/15">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-lime-500 text-stone-950 shadow-sm">
+              <i data-lucide="leaf" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-xl font-bold">Petani Gen Z</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+              Mengelola lahan dengan pendekatan terukur: cek pH tanah, seimbangkan unsur hara N-P-K, dan bagikan prosesnya ke media sosial.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-stone-700 dark:text-stone-200">
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-700 dark:text-lime-400"></i> Analisis pH &amp; kesuburan tanah secara praktis</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-700 dark:text-lime-400"></i> Fermentasi pupuk organik cair (POC) &amp; kompos</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-700 dark:text-lime-400"></i> Konten edukasi pertanian modern untuk anak muda</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek & Jurnal -->
+    <section id="proyek" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Portofolio &amp; Jurnal</p>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Karya Kimia &amp; Catatan Lahan</h2>
+            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">Kartu Ikatan Ion dari karyamu; kartu lain adalah contoh siap edit di dalam kode.</p>
+          </div>
+          <div id="filter-bar" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Admin Toolbar (visible only in Admin Mode) -->
+        <div id="admin-toolbar" class="mt-6 hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-300 bg-emerald-50/90 p-4 dark:border-emerald-800 dark:bg-emerald-950/50">
+          <div class="flex items-center gap-2.5 text-sm font-bold text-emerald-900 dark:text-lime-300">
+            <i data-lucide="shield-check" class="h-4 w-4"></i>
+            <span>Mode Admin Aktif</span>
+            <span id="db-status-badge" class="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-stone-900 dark:text-lime-300">Menghubungkan...</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="admin-profile-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-stone-900 dark:text-lime-300 transition">
+              <i data-lucide="image-plus" class="h-3.5 w-3.5"></i>
+              Ganti Foto Profil
+            </button>
+            <button id="admin-add-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+              Tambah Proyek
+            </button>
+            <button id="admin-add-news-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-lime-500 px-3.5 py-2 text-xs font-bold text-stone-950 hover:bg-lime-400 transition">
+              <i data-lucide="newspaper" class="h-3.5 w-3.5"></i>
+              Tambah Berita
+            </button>
+            <button id="admin-download-html-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100 dark:bg-emerald-900/40 dark:text-lime-300 transition">
+              <i data-lucide="download" class="h-3.5 w-3.5"></i>
+              Unduh Web Terbaru
+            </button>
+            <button id="admin-export-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 transition">
+              <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+              Salin JSON
+            </button>
+            <button id="admin-reset-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:border-rose-400 hover:text-rose-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 transition">
+              <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+              Reset
+            </button>
+            <button id="admin-logout-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3 py-2 text-xs font-semibold text-white hover:bg-stone-800 dark:bg-stone-700 transition">
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- Berita & Postingan Terbaru -->
+    <section id="berita" class="border-t border-stone-200/80 bg-stone-100/60 py-14 dark:border-stone-800/80 dark:bg-stone-950 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Update Terbaru</p>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Berita &amp; Postingan</h2>
+            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">Catatan kegiatan terbaru dari lab kimia maupun perkembangan lahan.</p>
+          </div>
+          <button id="news-admin-quick-add" type="button" class="hidden items-center gap-1.5 self-start rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition sm:self-auto">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i> Postingan Baru
+          </button>
+        </div>
+
+        <div id="news-grid" class="mt-8 grid gap-5 md:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Mini-Tool: Cek Cepat pH Tanah -->
+    <section id="lab-tanah" class="border-t border-stone-200/80 bg-white py-14 dark:border-stone-800/80 dark:bg-stone-900/40 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-8 max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Mini Lab Interaktif</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Cek Cepat pH Tanah &amp; Rekomendasi Kimia</h2>
+          <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">Pilih tanaman dan geser nilai pH tanah untuk melihat status keasaman dan langkah penanganan awalnya.</p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="rounded-3xl border border-stone-200 bg-stone-50 p-6 dark:border-stone-800 dark:bg-stone-900 lg:col-span-5">
+            <label for="crop-select" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Pilih Tanaman</label>
+            <select id="crop-select" class="mt-2 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <option value="cabai">Cabai Merah (Ideal pH 6.0 – 6.8)</option>
+              <option value="padi">Padi Sawah (Ideal pH 5.5 – 6.5)</option>
+              <option value="tomat">Tomat (Ideal pH 6.0 – 6.8)</option>
+              <option value="sayur">Sayuran Daun / Pakcoy (Ideal pH 6.0 – 7.0)</option>
+            </select>
+
+            <div class="mt-6">
+              <div class="flex items-center justify-between">
+                <label for="ph-slider" class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Nilai pH Tanah</label>
+                <span id="ph-value" class="rounded-lg bg-emerald-700 px-2.5 py-1 text-sm font-extrabold text-white">6.2</span>
+              </div>
+              <input id="ph-slider" type="range" min="4.0" max="8.5" step="0.1" value="6.2" class="mt-3 h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-gradient-to-r from-rose-500 via-lime-400 to-indigo-500" />
+              <div class="mt-1.5 flex justify-between text-[11px] font-medium text-stone-500 dark:text-stone-400">
+                <span>4.0 (Sangat Asam)</span>
+                <span>7.0 (Netral)</span>
+                <span>8.5 (Basa)</span>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
+              <strong>Prinsip Kimia:</strong> Pada tanah terlalu asam (banyak ion H⁺), unsur fosfor (P) mudah terikat sehingga sulit diserap akar.
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="ph-badge" class="rounded-full px-3.5 py-1 text-xs font-bold">Ideal</span>
+              <span id="ph-ideal-range" class="text-xs font-medium text-stone-500 dark:text-stone-400">Target ideal: pH 6.0 – 6.8</span>
+            </div>
+
+            <h3 id="ph-status-title" class="mt-3 text-2xl font-extrabold">Kondisi Tanah Optimal</h3>
+            <p id="ph-advice" class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300"></p>
+
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl bg-stone-50 p-4 dark:bg-stone-800/60">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Tindakan / Bahan Kimia</p>
+                <p id="ph-remedy" class="mt-1 text-sm font-bold text-stone-900 dark:text-white"></p>
+              </div>
+              <div class="rounded-2xl bg-stone-50 p-4 dark:bg-stone-800/60">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Fokus Unsur Hara (NPK)</p>
+                <p id="ph-npk" class="mt-1 text-sm font-bold text-stone-900 dark:text-white"></p>
+              </div>
+            </div>
+            <p class="mt-4 text-[11px] text-stone-400">Catatan: Panduan umum edukasi. Untuk dosis presisi di lahan luas, lakukan uji tanah dengan pH meter atau lab setempat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Kontak &amp; Kolaborasi</p>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Ngobrol soal kimia, konten, atau pertanian</h2>
+            <p class="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+              Terbuka untuk kolaborasi edukasi, diskusi media belajar, berbagi pengalaman tani muda, atau proyek desain konten.
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3.5 dark:border-stone-800 dark:bg-stone-900">
+                <div class="flex min-w-0 items-center gap-3">
+                  <i data-lucide="mail" class="h-4 w-4 shrink-0 text-emerald-700 dark:text-lime-400"></i>
+                  <span id="email-text" class="truncate text-sm font-medium">halo@yahyalabtani.my.id</span>
+                </div>
+                <button id="copy-email-btn" type="button" class="ml-2 shrink-0 rounded-lg bg-stone-100 px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-emerald-100 hover:text-emerald-800 dark:bg-stone-800 dark:text-stone-200 transition">
+                  Salin
+                </button>
+              </div>
+              <div class="flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-3.5 text-sm dark:border-stone-800 dark:bg-stone-900">
+                <i data-lucide="instagram" class="h-4 w-4 shrink-0 text-emerald-700 dark:text-lime-400"></i>
+                <span>@usernamekamu &bull; TikTok / Instagram</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="mb-1.5 block text-xs font-semibold text-stone-700 dark:text-stone-300">Nama</label>
+                  <input id="name" type="text" required placeholder="Nama kamu" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-stone-700 dark:bg-stone-950" />
+                </div>
+                <div>
+                  <label for="email" class="mb-1.5 block text-xs font-semibold text-stone-700 dark:text-stone-300">Email / WA</label>
+                  <input id="email" type="text" required placeholder="nama@email.com" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-stone-700 dark:bg-stone-950" />
+                </div>
+              </div>
+              <div class="mt-4">
+                <label for="topic" class="mb-1.5 block text-xs font-semibold text-stone-700 dark:text-stone-300">Topik</label>
+                <select id="topic" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+                  <option>Kolaborasi Konten Kimia</option>
+                  <option>Diskusi Pertanian Modern / Gen Z</option>
+                  <option>Undangan Seminar / Workshop</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="mt-4">
+                <label for="message" class="mb-1.5 block text-xs font-semibold text-stone-700 dark:text-stone-300">Pesan</label>
+                <textarea id="message" rows="3" required placeholder="Ceritakan singkat ide atau pertanyaanmu..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-stone-700 dark:bg-stone-950"></textarea>
+              </div>
+              <button type="submit" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-800 transition sm:w-auto">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                Kirim Pesan (Demo)
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-6 text-xs text-stone-500 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
+      <p>&copy; 2026 Yahya Ayyasy &bull; Pendidikan Kimia &amp; Petani Gen Z</p>
+      <p>Terhubung ke database online Supabase &bull; Kelola isi lewat tombol <strong>Admin</strong>.</p>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-lg overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div id="modal-banner" class="relative flex h-40 items-center justify-center p-6 text-white">
+        <button id="modal-close" type="button" aria-label="Tutup" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/25 text-white hover:bg-black/40 transition">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+        <div id="modal-icon-wrap" class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"></div>
+      </div>
+      <div class="p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="modal-category" class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-lime-300"></span>
+          <span id="modal-date" class="text-xs text-stone-500 dark:text-stone-400"></span>
+        </div>
+        <h3 id="modal-title" class="mt-3 text-xl font-extrabold"></h3>
+        <p id="modal-desc" class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300"></p>
+        <div class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-stone-50 p-3.5 text-xs dark:bg-stone-800/60">
+          <div>
+            <p class="text-stone-500 dark:text-stone-400">Peran</p>
+            <p id="modal-role" class="mt-0.5 font-semibold"></p>
+          </div>
+          <div>
+            <p class="text-stone-500 dark:text-stone-400">Format</p>
+            <p id="modal-format" class="mt-0.5 font-semibold"></p>
+          </div>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-3">
+          <button id="modal-like-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold transition">
+            <i data-lucide="heart" class="h-4 w-4"></i>
+            <span>Sukai (<span id="modal-like-count">0</span>)</span>
+          </button>
+          <button id="modal-done-btn" type="button" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal (Supabase Auth) -->
+  <div id="admin-pin-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="w-full max-w-sm rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-lime-400">
+            <i data-lucide="lock" class="h-4 w-4"></i>
+          </span>
+          <h3 id="pin-modal-title" class="text-lg font-extrabold">Login Mode Admin</h3>
+        </div>
+        <button id="pin-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <p class="mt-2 text-xs text-stone-500 dark:text-stone-400">Masuk dengan akun email &amp; password Supabase yang sudah kamu buat. Perubahan akan langsung tersimpan online untuk semua pengunjung.</p>
+      <form id="admin-pin-form" class="mt-4 space-y-3">
+        <div>
+          <label for="admin-email-input" class="mb-1 block text-xs font-semibold">Email Admin</label>
+          <input id="admin-email-input" type="email" required value="yahyaayyasy2605@gmail.com" placeholder="email@gmail.com" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-stone-700 dark:bg-stone-950" />
+        </div>
+        <div>
+          <label for="admin-pin-input" class="mb-1 block text-xs font-semibold">Password Admin</label>
+          <input id="admin-pin-input" type="password" required placeholder="Masukkan password Supabase" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-stone-700 dark:bg-stone-950" />
+        </div>
+        <p id="admin-pin-error" class="hidden text-xs font-semibold text-rose-600">Email atau password salah. Pastikan akun sudah terkonfirmasi di Supabase.</p>
+        <button id="admin-login-submit-btn" type="submit" class="w-full rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 transition">Masuk Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Project Modal -->
+  <div id="admin-form-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
+    <div class="my-6 w-full max-w-xl rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
+        <h3 id="form-modal-title" class="text-lg font-extrabold">Tambah Proyek / Jurnal</h3>
+        <button id="form-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="admin-project-form" class="mt-4 space-y-3.5">
+        <input type="hidden" id="edit-project-id" />
+        <div>
+          <label for="f-title" class="mb-1 block text-xs font-semibold">Judul Proyek / Jurnal *</label>
+          <input id="f-title" type="text" required placeholder="Contoh: Uji pH Lahan Cabai Blok A" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label for="f-category" class="mb-1 block text-xs font-semibold">Kategori *</label>
+            <select id="f-category" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <option value="Kimia">Kimia</option>
+              <option value="Pertanian">Pertanian</option>
+              <option value="Video & Konten">Video &amp; Konten</option>
+              <option value="Event">Event</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-date" class="mb-1 block text-xs font-semibold">Tanggal / Label *</label>
+            <input id="f-date" type="text" required placeholder="Contoh: Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+          </div>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label for="f-role" class="mb-1 block text-xs font-semibold">Peran</label>
+            <input id="f-role" type="text" placeholder="Contoh: Petani & Kreator" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+          </div>
+          <div>
+            <label for="f-format" class="mb-1 block text-xs font-semibold">Format / Media</label>
+            <input id="f-format" type="text" placeholder="Contoh: Dokumentasi / Video 9:16" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+          </div>
+        </div>
+        <div class="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/50 p-3.5 dark:border-emerald-800 dark:bg-emerald-950/25">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold text-emerald-900 dark:text-lime-300">Gambar / Foto Kartu (dari Galeri Perangkat)</label>
+            <button id="f-image-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Hapus foto</button>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center gap-3">
+            <label for="f-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-800 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-100 dark:bg-stone-900 dark:text-lime-300 dark:ring-emerald-800 transition">
+              <i data-lucide="image" class="h-3.5 w-3.5"></i> Pilih dari Galeri
+            </label>
+            <input id="f-image-file" type="file" accept="image/*" class="hidden" />
+            <span id="f-image-status" class="text-[11px] text-stone-500 dark:text-stone-400">Opsional — jika kosong, kartu memakai ikon.</span>
+          </div>
+          <div id="f-image-preview-wrap" class="mt-3 hidden overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
+            <img id="f-image-preview" src="" alt="Preview kartu" class="h-36 w-full object-cover" />
+          </div>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label for="f-icon" class="mb-1 block text-xs font-semibold">Ikon Kartu (cadangan jika tanpa foto)</label>
+            <select id="f-icon" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <option value="atom">Atom (Kimia)</option>
+              <option value="flask-conical">Tabung Lab (Eksperimen)</option>
+              <option value="test-tube-2">pH / Analisis Tanah</option>
+              <option value="sprout">Tunas (Pertanian)</option>
+              <option value="leaf">Daun (Organik)</option>
+              <option value="clapperboard">Video / Konten</option>
+              <option value="mic">Mic (Event / Seminar)</option>
+              <option value="layout-grid">Infografis / Desain</option>
+              <option value="book-open">Jurnal / Modul</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-gradient" class="mb-1 block text-xs font-semibold">Warna Kartu</label>
+            <select id="f-gradient" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <option value="from-emerald-700 to-teal-800">Zamrud - Teal</option>
+              <option value="from-lime-600 to-emerald-700">Lime - Hijau</option>
+              <option value="from-amber-600 to-emerald-700">Amber - Hijau</option>
+              <option value="from-sky-600 to-teal-700">Biru Langit - Teal</option>
+              <option value="from-orange-500 to-amber-600">Oranye - Amber</option>
+              <option value="from-teal-600 to-cyan-700">Teal - Cyan</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="f-summary" class="mb-1 block text-xs font-semibold">Ringkasan Kartu (1–2 kalimat) *</label>
+          <textarea id="f-summary" rows="2" required placeholder="Ringkasan singkat yang muncul di kartu depan..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
+        </div>
+        <div>
+          <label for="f-detail" class="mb-1 block text-xs font-semibold">Detail Lengkap (muncul saat diklik)</label>
+          <textarea id="f-detail" rows="3" placeholder="Ceritakan hasil pengamatan, alat/bahan, atau tujuan proyek..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="form-cancel-btn" type="button" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800 transition">Batal</button>
+          <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Photo Modal -->
+  <div id="profile-photo-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Ganti Foto Profil</h3>
+        <button id="profile-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <p class="mt-1.5 text-xs text-stone-500 dark:text-stone-400">Pilih foto dari galeri HP atau komputer. Foto otomatis dikompres agar ringan di web.</p>
+      <div class="mt-4 flex flex-col items-center gap-3">
+        <div id="profile-modal-preview" class="flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border-2 border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950">
+          <i data-lucide="user" class="h-10 w-10 text-emerald-600"></i>
+        </div>
+        <label for="profile-file-input" class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 transition">
+          <i data-lucide="upload" class="h-4 w-4"></i> Pilih Foto dari Galeri
+        </label>
+        <input id="profile-file-input" type="file" accept="image/*" class="hidden" />
+      </div>
+      <div class="mt-5 flex items-center justify-between border-t border-stone-100 pt-4 dark:border-stone-800">
+        <button id="profile-reset-btn" type="button" class="text-xs font-semibold text-rose-600 hover:underline">Pakai Ikon Bawaan</button>
+        <button id="profile-save-btn" type="button" class="rounded-xl bg-stone-900 px-5 py-2 text-sm font-bold text-white hover:bg-stone-800 dark:bg-emerald-700 transition">Simpan Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit News Modal -->
+  <div id="news-form-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true">
+    <div class="my-6 w-full max-w-lg rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
+        <h3 id="news-modal-title" class="text-lg font-extrabold">Tambah Berita / Postingan</h3>
+        <button id="news-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="news-form" class="mt-4 space-y-3.5">
+        <input type="hidden" id="edit-news-id" />
+        <div>
+          <label for="n-title" class="mb-1 block text-xs font-semibold">Judul Berita / Postingan *</label>
+          <input id="n-title" type="text" required placeholder="Contoh: Panen Perdana Cabai Rawit Organik" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label for="n-tag" class="mb-1 block text-xs font-semibold">Label</label>
+            <select id="n-tag" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <option value="Berita Lahan">Berita Lahan</option>
+              <option value="Update Lab">Update Lab</option>
+              <option value="Pengumuman">Pengumuman</option>
+              <option value="Konten Baru">Konten Baru</option>
+            </select>
+          </div>
+          <div>
+            <label for="n-date" class="mb-1 block text-xs font-semibold">Tanggal *</label>
+            <input id="n-date" type="text" required placeholder="20 Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+          </div>
+        </div>
+        <div>
+          <label for="n-body" class="mb-1 block text-xs font-semibold">Isi Singkat *</label>
+          <textarea id="n-body" rows="3" required placeholder="Tulis kabar atau update terbaru..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-stone-300 p-3 dark:border-stone-700">
+          <label for="n-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-bold hover:bg-emerald-100 hover:text-emerald-800 dark:bg-stone-800 transition">
+            <i data-lucide="image" class="h-3.5 w-3.5"></i> Foto Berita (Opsional)
+          </label>
+          <input id="n-image-file" type="file" accept="image/*" class="hidden" />
+          <button id="n-image-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
+          <img id="n-image-preview" src="" alt="" class="hidden h-14 w-20 rounded-lg object-cover border border-stone-200 dark:border-stone-700" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="news-cancel-btn" type="button" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800 transition">Batal</button>
+          <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition">Simpan Postingan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Export JSON Modal -->
+  <div id="export-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-xl rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Export Data PROJECTS</h3>
+        <button id="export-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <p class="mt-1.5 text-xs text-stone-500 dark:text-stone-400">Salin JSON di bawah untuk mengganti nilai <code class="rounded bg-stone-100 px-1 dark:bg-stone-800">DEFAULT_PROJECTS</code> di file HTML agar perubahan tayang permanen untuk semua pengunjung.</p>
+      <textarea id="export-textarea" rows="10" readonly class="mt-3 w-full rounded-xl border border-stone-300 bg-stone-50 p-3 font-mono text-xs outline-none dark:border-stone-700 dark:bg-stone-950"></textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="export-copy-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition">
+          <i data-lucide="copy" class="h-4 w-4"></i> Salin Semua
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Koneksi Database Online Supabase (Publik & Aman dengan RLS)
+    const SUPABASE_URL = 'https://zkgguptyjkqgfclulewp.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_jGvLUiepiwRxwsbDO3PBqA_hLWUFpbo';
+    let sb = null;
+    try {
+      if (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      }
+    } catch (e) { sb = null; }
+    const STORAGE_KEY_PROJECTS = 'yahya_labtani_projects_v1';
+    const STORAGE_KEY_NEWS = 'yahya_labtani_news_v1';
+    const STORAGE_KEY_PROFILE = 'yahya_labtani_profile_v1';
+
+    const DEFAULT_PROFILE_PHOTO = '';
+
+    const DEFAULT_NEWS = [
+      {
+        id: 'news-1',
+        title: 'Pembaruan Video Edukasi: Ikatan Ion Gaya Santai',
+        tag: 'Konten Baru',
+        date: 'Desember 2026',
+        body: 'Materi ikatan ion kini hadir dengan narasi lebih santai dan visual langkah demi langkah agar makin mudah dipahami pelajar.',
+        image: ''
+      },
+      {
+        id: 'news-2',
+        title: 'Uji Coba pH Lahan Sebelum Musim Tanam (Contoh)',
+        tag: 'Berita Lahan',
+        date: 'Template Contoh',
+        body: 'Gunakan tombol Tambah Berita di Mode Admin untuk langsung memperbarui kabar lahan atau kegiatan kuliah tanpa menyentuh kode.',
+        image: ''
+      },
+      {
+        id: 'news-3',
+        title: 'Catatan Eksperimen Pupuk Organik Cair (Contoh)',
+        tag: 'Update Lab',
+        date: 'Template Contoh',
+        body: 'Dokumentasi singkat fermentasi POC beserta pengamatan perubahan bau, warna, dan pH larutan.',
+        image: ''
+      }
+    ];
+
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'ikatan-ion',
+        title: 'Video Motion Graphics: Ikatan Ion',
+        category: 'Kimia',
+        date: 'Desember 2026',
+        role: 'Konseptor & Kreator Edukasi',
+        format: 'Video Vertikal 9:16 (68 dtk)',
+        gradient: 'from-emerald-700 to-teal-800',
+        icon: 'atom',
+        likes: 28,
+        summary: 'Video perkenalan serah-terima elektron (NaCl & MgCl₂) bergaya santai untuk pelajar.',
+        detail: 'Membahas pembentukan kation dan anion, contoh NaCl dan MgCl₂, serta sifat senyawa ion dengan analogi sederhana dan animasi 3D ringan.'
+      },
+      {
+        id: 'uji-ph-tanah',
+        title: 'Jurnal Lahan: Cek pH & Kesuburan Tanah (Contoh)',
+        category: 'Pertanian',
+        date: 'Template Contoh',
+        role: 'Petani & Analis',
+        format: 'Dokumentasi Lapangan',
+        gradient: 'from-lime-600 to-emerald-700',
+        icon: 'test-tube-2',
+        likes: 21,
+        summary: 'Eksperimen mengukur keasaman tanah sebelum masa tanam agar penyerapan pupuk maksimal.',
+        detail: 'Mengaplikasikan konsep asam-basa kimia langsung ke lahan. Contoh catatan untuk mendokumentasikan hasil uji pH tanah, pemberian dolomit, dan perkembangan tanaman.'
+      },
+      {
+        id: 'poc-fermentasi',
+        title: 'Fermentasi Pupuk Organik Cair (Contoh)',
+        category: 'Pertanian',
+        date: 'Template Contoh',
+        role: 'Praktisi Agri-Gen Z',
+        format: 'Resep & Catatan Proses',
+        gradient: 'from-amber-600 to-emerald-700',
+        icon: 'sprout',
+        likes: 19,
+        summary: 'Memanfaatkan limbah dapur dan mikroba fermentasi menjadi nutrisi tambahan ramah lingkungan.',
+        detail: 'Penjelasan sederhana reaksi fermentasi anaerob dan kandungan hara makro-mikro bagi fase vegetatif tanaman sayur.'
+      },
+      {
+        id: 'seri-npk',
+        title: 'Seri Konten: Mengenal Kimia NPK (Contoh)',
+        category: 'Video & Konten',
+        date: 'Template Contoh',
+        role: 'Kreator Edukasi',
+        format: 'Reels / TikTok Series',
+        gradient: 'from-sky-600 to-teal-700',
+        icon: 'clapperboard',
+        likes: 16,
+        summary: 'Kenapa tanaman butuh Nitrogen, Fosfor, dan Kalium dalam rasio yang berbeda tiap fase?',
+        detail: 'Konten edukasi pendek yang menjembatani materi unsur kimia di kelas dengan kebutuhan nyata petani muda di kebun.'
+      },
+      {
+        id: 'workshop-agri-edu',
+        title: 'Sharing Session: Pemuda & Sains Pertanian (Contoh)',
+        category: 'Event',
+        date: 'Template Contoh',
+        role: 'Pemateri',
+        format: 'Seminar / Diskusi Komunitas',
+        gradient: 'from-orange-500 to-amber-600',
+        icon: 'mic',
+        likes: 14,
+        summary: 'Berbagi cerita bagaimana mahasiswa sains bisa ikut membangun pertanian modern yang adaptif.',
+        detail: 'Gunakan kategori Event untuk menyimpan dokumentasi kegiatan organisasi, seminar kampus, atau pelatihan tani muda.'
+      },
+      {
+        id: 'infografis-siklus-n',
+        title: 'Infografis Siklus Nitrogen di Tanah (Contoh)',
+        category: 'Kimia',
+        date: 'Template Contoh',
+        role: 'Desainer Visual',
+        format: 'Poster / Carousel IG',
+        gradient: 'from-teal-600 to-cyan-700',
+        icon: 'layout-grid',
+        likes: 12,
+        summary: 'Visualisasi proses fiksasi, nitrifikasi, hingga penyerapan ion nitrat (NO₃⁻) oleh akar.',
+        detail: 'Contoh entri infografis edukasi yang bisa langsung diganti dengan file poster atau modul buatanmu.'
+      }
+    ];
+
+    const CATEGORIES = ['Semua', 'Kimia', 'Pertanian', 'Video & Konten', 'Event'];
+    let activeCategory = 'Semua';
+    let currentModalProjectId = null;
+    let isAdmin = false;
+
+    function loadProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROJECTS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+    }
+
+    let PROJECTS = loadProjects();
+
+    function saveProjects() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(PROJECTS));
+      } catch (e) {}
+    }
+
+    let likedMap = {};
+    try {
+      const saved = localStorage.getItem('yahya_labtani_likes');
+      if (saved) likedMap = JSON.parse(saved);
+    } catch (e) { likedMap = {}; }
+
+    function saveLikes() {
+      try { localStorage.setItem('yahya_labtani_likes', JSON.stringify(likedMap)); } catch (e) {}
+    }
+    function getLikeCount(p) { return p.likes + (likedMap[p.id] ? 1 : 0); }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function updateStats() {
+      document.getElementById('stat-projects').textContent = PROJECTS.length;
+      document.getElementById('stat-likes').textContent = PROJECTS.reduce((s, p) => s + getLikeCount(p), 0);
+    }
+
+    function toggleLike(id) {
+      likedMap[id] = !likedMap[id];
+      saveLikes();
+      renderProjects();
+      updateStats();
+      if (currentModalProjectId === id) {
+        const proj = PROJECTS.find(p => p.id === id);
+        if (proj) syncModalLikeButton(proj);
+      }
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filter-bar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" data-cat="${cat}" class="filter-btn rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+          active
+            ? 'bg-emerald-700 text-white shadow-sm'
+            : 'border border-stone-200 bg-white text-stone-700 hover:border-emerald-500 hover:text-emerald-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300'
+        }">${cat}</button>`;
+      }).join('');
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const list = activeCategory === 'Semua' ? PROJECTS : PROJECTS.filter(p => p.category === activeCategory);
+      grid.innerHTML = list.map(p => {
+        const liked = !!likedMap[p.id];
+        return `
+          <article class="card-lift flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+            <div class="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br ${p.gradient} text-white">
+              ${p.image
+                ? `<img src="${p.image}" alt="${p.title}" class="h-full w-full object-cover" />`
+                : `<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"><i data-lucide="${p.icon}" class="h-7 w-7"></i></div>`
+              }
+              <span class="absolute left-3.5 top-3.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">${p.category}</span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-[11px] font-medium text-stone-500 dark:text-stone-400">${p.date}</p>
+              <h3 class="mt-1 text-base font-bold leading-snug">${p.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-600 dark:text-stone-400">${p.summary}</p>
+              <div class="mt-4 flex items-center justify-between border-t border-stone-100 pt-3.5 dark:border-stone-800">
+                <button type="button" data-like-id="${p.id}" class="like-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                  liked ? 'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400' : 'text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800'
+                }">
+                  <i data-lucide="heart" class="h-3.5 w-3.5 ${liked ? 'fill-current' : ''}"></i>
+                  <span>${getLikeCount(p)}</span>
+                </button>
+                <div class="flex items-center gap-2">
+                  ${isAdmin ? `
+                    <button type="button" data-edit-id="${p.id}" title="Edit" class="edit-btn rounded-lg bg-amber-100 p-1.5 text-amber-800 hover:bg-amber-200 dark:bg-amber-500/20 dark:text-amber-300 transition">
+                      <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
+                    </button>
+                    <button type="button" data-del-id="${p.id}" title="Hapus" class="del-btn rounded-lg bg-rose-100 p-1.5 text-rose-700 hover:bg-rose-200 dark:bg-rose-500/20 dark:text-rose-300 transition">
+                      <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                    </button>
+                  ` : ''}
+                  <button type="button" data-view-id="${p.id}" class="view-btn inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 dark:text-lime-400 transition">
+                    Lihat Detail
+                    <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.like-btn').forEach(b => b.addEventListener('click', () => toggleLike(b.dataset.likeId)));
+      grid.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => openModal(b.dataset.viewId)));
+      grid.querySelectorAll('.edit-btn').forEach(b => b.addEventListener('click', () => openProjectForm(b.dataset.editId)));
+      grid.querySelectorAll('.del-btn').forEach(b => b.addEventListener('click', () => deleteProject(b.dataset.delId)));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function syncModalLikeButton(proj) {
+      const liked = !!likedMap[proj.id];
+      const btn = document.getElementById('modal-like-btn');
+      document.getElementById('modal-like-count').textContent = getLikeCount(proj);
+      btn.className = `inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${
+        liked ? 'border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-400' : 'border-stone-300 hover:border-rose-400 hover:text-rose-500 dark:border-stone-700'
+      }`;
+      const icon = btn.querySelector('svg, i');
+      if (icon) icon.classList.toggle('fill-current', liked);
+    }
+
+    function openModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      currentModalProjectId = id;
+      const modalBanner = document.getElementById('modal-banner');
+      const modalIconWrap = document.getElementById('modal-icon-wrap');
+      if (p.image) {
+        modalBanner.className = 'relative flex h-52 items-center justify-center overflow-hidden bg-stone-900 text-white';
+        modalBanner.style.backgroundImage = `url(${p.image})`;
+        modalBanner.style.backgroundSize = 'cover';
+        modalBanner.style.backgroundPosition = 'center';
+        modalIconWrap.classList.add('hidden');
+      } else {
+        modalBanner.style.backgroundImage = '';
+        modalBanner.className = `relative flex h-40 items-center justify-center bg-gradient-to-br ${p.gradient} p-6 text-white`;
+        modalIconWrap.classList.remove('hidden');
+        modalIconWrap.innerHTML = `<i data-lucide="${p.icon}" class="h-8 w-8"></i>`;
+      }
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-date').textContent = p.date;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.detail;
+      document.getElementById('modal-role').textContent = p.role;
+      document.getElementById('modal-format').textContent = p.format;
+      syncModalLikeButton(p);
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      currentModalProjectId = null;
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Mini Lab: pH Tanah
+    const CROPS = {
+      cabai: { name: 'Cabai Merah', min: 6.0, max: 6.8, npk: 'Vegetatif tinggi N; Generatif tinggi P & K' },
+      padi: { name: 'Padi Sawah', min: 5.5, max: 6.5, npk: 'Awal tinggi N & P; Pengisian bulir tambah K' },
+      tomat: { name: 'Tomat', min: 6.0, max: 6.8, npk: 'Seimbang NPK + kalsium (Ca) cegah busuk pantat' },
+      sayur: { name: 'Sayuran Daun', min: 6.0, max: 7.0, npk: 'Fokus Nitrogen (N) untuk pertumbuhan daun hijau' }
+    };
+
+    function updatePhLab() {
+      const cropKey = document.getElementById('crop-select').value;
+      const ph = parseFloat(document.getElementById('ph-slider').value);
+      const crop = CROPS[cropKey];
+
+      document.getElementById('ph-value').textContent = ph.toFixed(1);
+      document.getElementById('ph-ideal-range').textContent = `Target ideal ${crop.name}: pH ${crop.min.toFixed(1)} – ${crop.max.toFixed(1)}`;
+      document.getElementById('ph-npk').textContent = crop.npk;
+
+      const badge = document.getElementById('ph-badge');
+      const title = document.getElementById('ph-status-title');
+      const advice = document.getElementById('ph-advice');
+      const remedy = document.getElementById('ph-remedy');
+
+      if (ph < crop.min) {
+        badge.textContent = 'Tanah Asam';
+        badge.className = 'rounded-full bg-rose-100 px-3.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300';
+        title.textContent = `pH Terlalu Rendah untuk ${crop.name}`;
+        advice.textContent = `Nilai pH ${ph.toFixed(1)} berada di bawah kisaran optimal. Ion H⁺ berlebih membuat unsur hara fosfor dan kalsium kurang tersedia bagi akar.`;
+        remedy.textContent = 'Tambahkan kapur pertanian / Dolomit (CaMg(CO₃)₂) bertahap';
+      } else if (ph > crop.max) {
+        badge.textContent = 'Tanah Basa';
+        badge.className = 'rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300';
+        title.textContent = `pH Terlalu Tinggi untuk ${crop.name}`;
+        advice.textContent = `Nilai pH ${ph.toFixed(1)} agak terlalu basa. Beberapa unsur mikro seperti besi (Fe) dan seng (Zn) bisa menjadi lebih sulit diserap tanaman.`;
+        remedy.textContent = 'Tambahkan kompos organik matang atau sulfur (S) secara terukur';
+      } else {
+        badge.textContent = 'Ideal';
+        badge.className = 'rounded-full bg-lime-100 px-3.5 py-1 text-xs font-bold text-emerald-800 dark:bg-lime-500/20 dark:text-lime-300';
+        title.textContent = `Kondisi Tanah Optimal untuk ${crop.name}`;
+        advice.textContent = `Nilai pH ${ph.toFixed(1)} pas di rentang ideal! Penyerapan unsur hara makro (N, P, K) dan mikro dapat berjalan maksimal.`;
+        remedy.textContent = 'Pertahankan dengan kompos & pemantauan rutin';
+      }
+    }
+
+    // Event bindings
+    document.getElementById('crop-select').addEventListener('change', updatePhLab);
+    document.getElementById('ph-slider').addEventListener('input', updatePhLab);
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+    document.getElementById('project-modal').addEventListener('click', e => { if (e.target.id === 'project-modal') closeModal(); });
+    document.getElementById('modal-like-btn').addEventListener('click', () => { if (currentModalProjectId) toggleLike(currentModalProjectId); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    try { if (localStorage.getItem('yahya_labtani_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('yahya_labtani_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const text = document.getElementById('email-text').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Email disalin!')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    });
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('Email disalin!');
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      showToast(`Terima kasih, ${name}! Pesan demo diterima.`);
+      e.target.reset();
+    });
+
+    // Admin Mode Logic
+    function syncAdminUI() {
+      const toolbar = document.getElementById('admin-toolbar');
+      const toggleBtn = document.getElementById('admin-toggle-btn');
+      const toggleLabel = document.getElementById('admin-toggle-label');
+      if (isAdmin) {
+        toolbar.classList.remove('hidden');
+        toolbar.classList.add('flex');
+        toggleLabel.textContent = 'Admin ✓';
+        toggleBtn.className = 'inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-bold text-white transition';
+      } else {
+        toolbar.classList.add('hidden');
+        toolbar.classList.remove('flex');
+        toggleLabel.textContent = 'Admin';
+        toggleBtn.className = 'inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:border-emerald-600 hover:text-emerald-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 transition';
+      }
+      const quickNews = document.getElementById('news-admin-quick-add');
+      if (quickNews) {
+        quickNews.classList.toggle('hidden', !isAdmin);
+        quickNews.classList.toggle('inline-flex', isAdmin);
+      }
+      renderProjects();
+      renderNews();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openPinModal() {
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-pin-error').classList.add('hidden');
+      const m = document.getElementById('admin-pin-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => document.getElementById('admin-pin-input').focus(), 50);
+    }
+
+    function closePinModal() {
+      const m = document.getElementById('admin-pin-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openProjectForm(editId) {
+      const form = document.getElementById('admin-project-form');
+      form.reset();
+      document.getElementById('edit-project-id').value = '';
+      if (editId) {
+        const p = PROJECTS.find(x => x.id === editId);
+        if (!p) return;
+        document.getElementById('form-modal-title').textContent = 'Edit Proyek / Jurnal';
+        document.getElementById('edit-project-id').value = p.id;
+        document.getElementById('f-title').value = p.title;
+        document.getElementById('f-category').value = p.category;
+        document.getElementById('f-date').value = p.date;
+        document.getElementById('f-role').value = p.role || '';
+        document.getElementById('f-format').value = p.format || '';
+        document.getElementById('f-icon').value = p.icon || 'sprout';
+        document.getElementById('f-gradient').value = p.gradient || 'from-emerald-700 to-teal-800';
+        document.getElementById('f-summary').value = p.summary;
+        document.getElementById('f-detail').value = p.detail || '';
+      } else {
+        document.getElementById('form-modal-title').textContent = 'Tambah Proyek / Jurnal Baru';
+        document.getElementById('f-date').value = 'Desember 2026';
+      }
+      const m = document.getElementById('admin-form-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeProjectForm() {
+      const m = document.getElementById('admin-form-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function deleteProject(id) {
+      PROJECTS = PROJECTS.filter(p => p.id !== id);
+      saveProjects();
+      renderProjects();
+      updateStats();
+      showToast('Proyek dihapus dari daftar.');
+    }
+
+    function copyTextSafe(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    document.getElementById('admin-toggle-btn').addEventListener('click', () => {
+      if (isAdmin) {
+        document.getElementById('proyek').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        openPinModal();
+      }
+    });
+    document.getElementById('pin-close-btn').addEventListener('click', closePinModal);
+    document.getElementById('admin-pin-modal').addEventListener('click', e => { if (e.target.id === 'admin-pin-modal') closePinModal(); });
+    document.getElementById('admin-pin-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email-input').value.trim();
+      const password = document.getElementById('admin-pin-input').value;
+      const errEl = document.getElementById('admin-pin-error');
+      const btn = document.getElementById('admin-login-submit-btn');
+      errEl.classList.add('hidden');
+
+      if (!sb) {
+        errEl.textContent = 'Koneksi Supabase tidak tersedia di tampilan ini.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) {
+          errEl.textContent = 'Login gagal: ' + (error.message || 'cek email & password.');
+          errEl.classList.remove('hidden');
+        } else if (data && data.session) {
+          isAdmin = true;
+          closePinModal();
+          syncAdminUI();
+          setDbBadge('Online (Supabase)', true);
+          showToast('Berhasil login Mode Admin!');
+          document.getElementById('proyek').scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch (err) {
+        errEl.textContent = 'Gagal terhubung ke server Supabase.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk Admin';
+      }
+    });
+
+    document.getElementById('admin-logout-btn').addEventListener('click', async () => {
+      try { if (sb) await sb.auth.signOut(); } catch (e) {}
+      isAdmin = false;
+      syncAdminUI();
+      showToast('Keluar dari Mode Admin.');
+    });
+
+    document.getElementById('admin-add-btn').addEventListener('click', () => openProjectForm(null));
+    document.getElementById('form-close-btn').addEventListener('click', closeProjectForm);
+    document.getElementById('form-cancel-btn').addEventListener('click', closeProjectForm);
+    document.getElementById('admin-form-modal').addEventListener('click', e => { if (e.target.id === 'admin-form-modal') closeProjectForm(); });
+
+    document.getElementById('admin-project-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-project-id').value;
+      const payload = {
+        title: document.getElementById('f-title').value.trim(),
+        category: document.getElementById('f-category').value,
+        date: document.getElementById('f-date').value.trim(),
+        role: document.getElementById('f-role').value.trim() || 'Kreator & Petani',
+        format: document.getElementById('f-format').value.trim() || 'Dokumentasi',
+        icon: document.getElementById('f-icon').value,
+        gradient: document.getElementById('f-gradient').value,
+        summary: document.getElementById('f-summary').value.trim(),
+        detail: document.getElementById('f-detail').value.trim() || document.getElementById('f-summary').value.trim()
+      };
+
+      if (editId) {
+        const idx = PROJECTS.findIndex(x => x.id === editId);
+        if (idx !== -1) {
+          PROJECTS[idx] = { ...PROJECTS[idx], ...payload };
+          showToast('Perubahan disimpan!');
+        }
+      } else {
+        const newId = 'item-' + Date.now();
+        PROJECTS.unshift({ id: newId, likes: 0, ...payload });
+        activeCategory = 'Semua';
+        renderFilters();
+        showToast('Proyek / jurnal baru ditambahkan!');
+      }
+
+      saveProjects();
+      renderProjects();
+      updateStats();
+      closeProjectForm();
+    });
+
+    document.getElementById('admin-reset-btn').addEventListener('click', () => {
+      PROJECTS = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+      saveProjects();
+      activeCategory = 'Semua';
+      renderFilters();
+      renderProjects();
+      updateStats();
+      showToast('Daftar dikembalikan ke data contoh.');
+    });
+
+    document.getElementById('admin-export-btn').addEventListener('click', () => {
+      document.getElementById('export-textarea').value = JSON.stringify(PROJECTS, null, 2);
+      const m = document.getElementById('export-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    document.getElementById('export-close-btn').addEventListener('click', () => {
+      const m = document.getElementById('export-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+    document.getElementById('export-copy-btn').addEventListener('click', () => {
+      const txt = document.getElementById('export-textarea').value;
+      copyTextSafe(txt, 'Data JSON disalin!');
+    });
+
+    // Image compression helper (keeps localStorage & exported HTML fast)
+    function readAndCompressImage(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject('No file');
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Profile Photo State & Logic
+    const DEFAULT_AVATAR_SVG = `<svg class="h-16 w-16" viewBox="0 0 64 64" fill="none">
+      <path d="M26 10h12M28 10v14l-13 24a4 4 0 0 0 3.5 6h27a4 4 0 0 0 3.5-6L36 24V10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.5 40c4-2 9 2 12.5 0s8.5-2 12.5 0l4.2 8a2.5 2.5 0 0 1-2.2 3.7H17.5a2.5 2.5 0 0 1-2.2-3.7l4.2-8Z" fill="#a3e635" fill-opacity="0.88"/>
+      <path d="M32 39V22" stroke="#ecfccb" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M32 28c-6-1-9-6-9-11 5 0 9 3 9 11Z" fill="#a3e635"/>
+      <path d="M32 25c6-1 9-5 9-10-5 0-9 3-9 10Z" fill="#4ade80"/>
+    </svg>`;
+
+    let PROFILE_PHOTO = DEFAULT_PROFILE_PHOTO;
+    try {
+      const savedPhoto = localStorage.getItem(STORAGE_KEY_PROFILE);
+      if (savedPhoto !== null) PROFILE_PHOTO = savedPhoto;
+    } catch (e) {}
+    let tempProfilePhoto = '';
+
+    function renderProfilePhoto() {
+      const wrap = document.getElementById('hero-avatar-wrap');
+      if (!wrap) return;
+      if (PROFILE_PHOTO) {
+        wrap.innerHTML = `<img src="${PROFILE_PHOTO}" alt="Foto Profil Yahya Ayyasy" class="h-full w-full object-cover" />`;
+      } else {
+        wrap.innerHTML = DEFAULT_AVATAR_SVG;
+      }
+    }
+
+    function openProfileModal() {
+      tempProfilePhoto = PROFILE_PHOTO;
+      updateProfileModalPreview();
+      const m = document.getElementById('profile-photo-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateProfileModalPreview() {
+      const box = document.getElementById('profile-modal-preview');
+      if (tempProfilePhoto) {
+        box.innerHTML = `<img src="${tempProfilePhoto}" alt="Preview profil" class="h-full w-full object-cover" />`;
+      } else {
+        box.innerHTML = `<i data-lucide="user" class="h-10 w-10 text-emerald-600"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function closeProfileModal() {
+      const m = document.getElementById('profile-photo-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('admin-profile-btn').addEventListener('click', openProfileModal);
+    document.getElementById('profile-close-btn').addEventListener('click', closeProfileModal);
+    document.getElementById('profile-photo-modal').addEventListener('click', e => { if (e.target.id === 'profile-photo-modal') closeProfileModal(); });
+    document.getElementById('profile-file-input').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        tempProfilePhoto = await readAndCompressImage(file, 600, 0.82);
+        updateProfileModalPreview();
+      } catch (err) {
+        showToast('Gagal membaca foto.');
+      }
+    });
+    document.getElementById('profile-reset-btn').addEventListener('click', () => {
+      tempProfilePhoto = '';
+      updateProfileModalPreview();
+    });
+    document.getElementById('profile-save-btn').addEventListener('click', () => {
+      PROFILE_PHOTO = tempProfilePhoto;
+      try { localStorage.setItem(STORAGE_KEY_PROFILE, PROFILE_PHOTO); } catch (e) {}
+      renderProfilePhoto();
+      closeProfileModal();
+      showToast('Foto profil berhasil diperbarui!');
+    });
+
+    // Project Card Gallery Image Handling
+    let currentFormImage = '';
+    function syncFormImagePreview() {
+      const wrap = document.getElementById('f-image-preview-wrap');
+      const img = document.getElementById('f-image-preview');
+      const clearBtn = document.getElementById('f-image-clear-btn');
+      const status = document.getElementById('f-image-status');
+      if (currentFormImage) {
+        img.src = currentFormImage;
+        wrap.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        status.textContent = 'Foto dipilih & siap ditampilkan di kartu.';
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        status.textContent = 'Opsional — jika kosong, kartu memakai ikon.';
+      }
+    }
+
+    document.getElementById('f-image-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        currentFormImage = await readAndCompressImage(file, 900, 0.78);
+        syncFormImagePreview();
+      } catch (err) {
+        showToast('Gagal memuat gambar dari galeri.');
+      }
+    });
+    document.getElementById('f-image-clear-btn').addEventListener('click', () => {
+      currentFormImage = '';
+      document.getElementById('f-image-file').value = '';
+      syncFormImagePreview();
+    });
+
+    // Patch openProjectForm & submit to include image field
+    const _origOpenProjectForm = openProjectForm;
+    openProjectForm = function(editId) {
+      currentFormImage = '';
+      document.getElementById('f-image-file').value = '';
+      if (editId) {
+        const p = PROJECTS.find(x => x.id === editId);
+        if (p && p.image) currentFormImage = p.image;
+      }
+      _origOpenProjectForm(editId);
+      syncFormImagePreview();
+    };
+
+    // Replace project form submit listener to save image
+    const projForm = document.getElementById('admin-project-form');
+    const newProjForm = projForm.cloneNode(true);
+    projForm.parentNode.replaceChild(newProjForm, projForm);
+    // Rebind image file & clear buttons inside cloned form
+    document.getElementById('f-image-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        currentFormImage = await readAndCompressImage(file, 900, 0.78);
+        syncFormImagePreview();
+      } catch (err) { showToast('Gagal memuat gambar dari galeri.'); }
+    });
+    document.getElementById('f-image-clear-btn').addEventListener('click', () => {
+      currentFormImage = '';
+      document.getElementById('f-image-file').value = '';
+      syncFormImagePreview();
+    });
+    document.getElementById('form-cancel-btn').addEventListener('click', closeProjectForm);
+    newProjForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-project-id').value;
+      const payload = {
+        title: document.getElementById('f-title').value.trim(),
+        category: document.getElementById('f-category').value,
+        date: document.getElementById('f-date').value.trim(),
+        role: document.getElementById('f-role').value.trim() || 'Kreator & Petani',
+        format: document.getElementById('f-format').value.trim() || 'Dokumentasi',
+        icon: document.getElementById('f-icon').value,
+        gradient: document.getElementById('f-gradient').value,
+        image: currentFormImage || '',
+        summary: document.getElementById('f-summary').value.trim(),
+        detail: document.getElementById('f-detail').value.trim() || document.getElementById('f-summary').value.trim()
+      };
+      if (editId) {
+        const idx = PROJECTS.findIndex(x => x.id === editId);
+        if (idx !== -1) { PROJECTS[idx] = { ...PROJECTS[idx], ...payload }; showToast('Perubahan disimpan!'); }
+      } else {
+        PROJECTS.unshift({ id: 'item-' + Date.now(), likes: 0, ...payload });
+        activeCategory = 'Semua';
+        renderFilters();
+        showToast('Proyek / jurnal baru ditambahkan!');
+      }
+      saveProjects();
+      renderProjects();
+      updateStats();
+      closeProjectForm();
+    });
+
+    // News / Postingan Terbaru CRUD
+    function loadNews() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_NEWS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_NEWS));
+    }
+    let NEWS = loadNews();
+    let tempNewsImage = '';
+
+    function saveNews() {
+      try { localStorage.setItem(STORAGE_KEY_NEWS, JSON.stringify(NEWS)); } catch (e) {}
+    }
+
+    function renderNews() {
+      const grid = document.getElementById('news-grid');
+      if (!grid) return;
+      if (NEWS.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-sm text-stone-500">Belum ada berita. Aktifkan Mode Admin untuk menambah postingan.</p>`;
+        return;
+      }
+      grid.innerHTML = NEWS.map(n => `
+        <article class="card-lift flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+          ${n.image ? `<img src="${n.image}" alt="${n.title}" class="h-40 w-full object-cover" />` : ''}
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-lime-300">${n.tag}</span>
+              <span class="text-stone-500 dark:text-stone-400">${n.date}</span>
+            </div>
+            <h3 class="mt-2.5 text-base font-bold leading-snug">${n.title}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-600 dark:text-stone-400">${n.body}</p>
+            ${isAdmin ? `
+              <div class="mt-4 flex justify-end gap-2 border-t border-stone-100 pt-3 dark:border-stone-800">
+                <button type="button" data-nedit="${n.id}" class="n-edit-btn rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 hover:bg-amber-200">Edit</button>
+                <button type="button" data-ndel="${n.id}" class="n-del-btn rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-200">Hapus</button>
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.n-edit-btn').forEach(b => b.addEventListener('click', () => openNewsModal(b.dataset.nedit)));
+      grid.querySelectorAll('.n-del-btn').forEach(b => b.addEventListener('click', () => {
+        NEWS = NEWS.filter(x => x.id !== b.dataset.ndel);
+        saveNews();
+        renderNews();
+        showToast('Postingan dihapus.');
+      }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openNewsModal(editId) {
+      document.getElementById('news-form').reset();
+      document.getElementById('edit-news-id').value = '';
+      tempNewsImage = '';
+      if (editId) {
+        const n = NEWS.find(x => x.id === editId);
+        if (!n) return;
+        document.getElementById('news-modal-title').textContent = 'Edit Berita / Postingan';
+        document.getElementById('edit-news-id').value = n.id;
+        document.getElementById('n-title').value = n.title;
+        document.getElementById('n-tag').value = n.tag || 'Berita Lahan';
+        document.getElementById('n-date').value = n.date;
+        document.getElementById('n-body').value = n.body;
+        tempNewsImage = n.image || '';
+      } else {
+        document.getElementById('news-modal-title').textContent = 'Tambah Berita / Postingan';
+        document.getElementById('n-date').value = 'Desember 2026';
+      }
+      syncNewsPreview();
+      const m = document.getElementById('news-form-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function syncNewsPreview() {
+      const img = document.getElementById('n-image-preview');
+      const clr = document.getElementById('n-image-clear-btn');
+      if (tempNewsImage) {
+        img.src = tempNewsImage;
+        img.classList.remove('hidden');
+        clr.classList.remove('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        clr.classList.add('hidden');
+      }
+    }
+
+    function closeNewsModal() {
+      const m = document.getElementById('news-form-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('admin-add-news-btn').addEventListener('click', () => openNewsModal(null));
+    document.getElementById('news-admin-quick-add').addEventListener('click', () => openNewsModal(null));
+    document.getElementById('news-close-btn').addEventListener('click', closeNewsModal);
+    document.getElementById('news-cancel-btn').addEventListener('click', closeNewsModal);
+    document.getElementById('news-form-modal').addEventListener('click', e => { if (e.target.id === 'news-form-modal') closeNewsModal(); });
+    document.getElementById('n-image-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        tempNewsImage = await readAndCompressImage(file, 900, 0.78);
+        syncNewsPreview();
+      } catch (err) { showToast('Gagal memuat foto berita.'); }
+    });
+    document.getElementById('n-image-clear-btn').addEventListener('click', () => {
+      tempNewsImage = '';
+      document.getElementById('n-image-file').value = '';
+      syncNewsPreview();
+    });
+    document.getElementById('news-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-news-id').value;
+      const payload = {
+        title: document.getElementById('n-title').value.trim(),
+        tag: document.getElementById('n-tag').value,
+        date: document.getElementById('n-date').value.trim(),
+        body: document.getElementById('n-body').value.trim(),
+        image: tempNewsImage || ''
+      };
+      if (editId) {
+        const idx = NEWS.findIndex(x => x.id === editId);
+        if (idx !== -1) { NEWS[idx] = { ...NEWS[idx], ...payload }; showToast('Berita diperbarui!'); }
+      } else {
+        NEWS.unshift({ id: 'news-' + Date.now(), ...payload });
+        showToast('Berita baru dipublikasikan!');
+      }
+      saveNews();
+      renderNews();
+      closeNewsModal();
+    });
+
+    // Self-updating "Unduh Web Terbaru" (writes current data & photos directly into a new index.html)
+    document.getElementById('admin-download-html-btn').addEventListener('click', () => {
+      let src = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      // Inject latest DEFAULT_PROFILE_PHOTO, DEFAULT_NEWS, and DEFAULT_PROJECTS
+      src = src.replace(
+        /const DEFAULT_PROFILE_PHOTO = [\s\S]*?;/,
+        'const DEFAULT_PROFILE_PHOTO = ' + JSON.stringify(PROFILE_PHOTO) + ';'
+      );
+      src = src.replace(
+        /const DEFAULT_NEWS = \[[\s\S]*?\n    \];/,
+        'const DEFAULT_NEWS = ' + JSON.stringify(NEWS, null, 2) + ';'
+      );
+      src = src.replace(
+        /const DEFAULT_PROJECTS = \[[\s\S]*?\n    \];/,
+        'const DEFAULT_PROJECTS = ' + JSON.stringify(PROJECTS, null, 2) + ';'
+      );
+      const blob = new Blob([src], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File index.html terbaru berhasil diunduh!');
+    });
+
+    // Supabase Online Sync Helpers
+    function setDbBadge(text, ok) {
+      const el = document.getElementById('db-status-badge');
+      if (!el) return;
+      el.textContent = text;
+      el.className = ok
+        ? 'rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-900 dark:text-lime-300'
+        : 'rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+    }
+
+    async function dbUpsertProject(item) {
+      if (!sb || !isAdmin) return false;
+      try {
+        const { error } = await sb.from('projects').upsert({
+          id: item.id,
+          title: item.title,
+          category: item.category,
+          date: item.date,
+          role: item.role || '',
+          format: item.format || '',
+          icon: item.icon || 'sprout',
+          gradient: item.gradient || 'from-emerald-700 to-teal-800',
+          image: item.image || '',
+          summary: item.summary,
+          detail: item.detail || '',
+          likes: Number(item.likes || 0)
+        });
+        if (error) { showToast('Gagal simpan online: ' + error.message); return false; }
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function dbDeleteProject(id) {
+      if (!sb || !isAdmin) return;
+      try { await sb.from('projects').delete().eq('id', id); } catch (e) {}
+    }
+
+    async function dbUpsertNews(item) {
+      if (!sb || !isAdmin) return false;
+      try {
+        const { error } = await sb.from('news').upsert({
+          id: item.id,
+          title: item.title,
+          tag: item.tag || 'Berita Lahan',
+          date: item.date,
+          body: item.body,
+          image: item.image || ''
+        });
+        if (error) { showToast('Gagal simpan berita online: ' + error.message); return false; }
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function dbDeleteNews(id) {
+      if (!sb || !isAdmin) return;
+      try { await sb.from('news').delete().eq('id', id); } catch (e) {}
+    }
+
+    async function dbSaveProfile(photoData) {
+      if (!sb || !isAdmin) return false;
+      try {
+        const { error } = await sb.from('site_settings').upsert({ key: 'profile_photo', value: photoData || '' });
+        if (error) { showToast('Gagal simpan foto profil online: ' + error.message); return false; }
+        return true;
+      } catch (e) { return false; }
+    }
+
+    // Wrap deleteProject, profile save, project save, news save to sync online automatically
+    const _origDeleteProject = deleteProject;
+    deleteProject = function(id) {
+      _origDeleteProject(id);
+      dbDeleteProject(id);
+    };
+
+    const _origSaveProfileBtn = document.getElementById('profile-save-btn');
+    const _clonedProfileSave = _origSaveProfileBtn.cloneNode(true);
+    _origSaveProfileBtn.parentNode.replaceChild(_clonedProfileSave, _origSaveProfileBtn);
+    _clonedProfileSave.addEventListener('click', async () => {
+      PROFILE_PHOTO = tempProfilePhoto;
+      try { localStorage.setItem(STORAGE_KEY_PROFILE, PROFILE_PHOTO); } catch (e) {}
+      renderProfilePhoto();
+      const ok = await dbSaveProfile(PROFILE_PHOTO);
+      closeProfileModal();
+      showToast(ok ? 'Foto profil tersimpan online di Supabase!' : 'Foto profil diperbarui di browser ini.');
+    });
+
+    const _origProjForm = document.getElementById('admin-project-form');
+    const _clonedProjForm = _origProjForm.cloneNode(true);
+    _origProjForm.parentNode.replaceChild(_clonedProjForm, _origProjForm);
+    document.getElementById('f-image-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        currentFormImage = await readAndCompressImage(file, 900, 0.78);
+        syncFormImagePreview();
+      } catch (err) { showToast('Gagal memuat gambar dari galeri.'); }
+    });
+    document.getElementById('f-image-clear-btn').addEventListener('click', () => {
+      currentFormImage = '';
+      document.getElementById('f-image-file').value = '';
+      syncFormImagePreview();
+    });
+    document.getElementById('form-cancel-btn').addEventListener('click', closeProjectForm);
+    _clonedProjForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-project-id').value;
+      const payload = {
+        title: document.getElementById('f-title').value.trim(),
+        category: document.getElementById('f-category').value,
+        date: document.getElementById('f-date').value.trim(),
+        role: document.getElementById('f-role').value.trim() || 'Kreator & Petani',
+        format: document.getElementById('f-format').value.trim() || 'Dokumentasi',
+        icon: document.getElementById('f-icon').value,
+        gradient: document.getElementById('f-gradient').value,
+        image: currentFormImage || '',
+        summary: document.getElementById('f-summary').value.trim(),
+        detail: document.getElementById('f-detail').value.trim() || document.getElementById('f-summary').value.trim()
+      };
+      let savedItem = null;
+      if (editId) {
+        const idx = PROJECTS.findIndex(x => x.id === editId);
+        if (idx !== -1) {
+          PROJECTS[idx] = { ...PROJECTS[idx], ...payload };
+          savedItem = PROJECTS[idx];
+        }
+      } else {
+        savedItem = { id: 'item-' + Date.now(), likes: 0, ...payload };
+        PROJECTS.unshift(savedItem);
+        activeCategory = 'Semua';
+        renderFilters();
+      }
+      saveProjects();
+      renderProjects();
+      updateStats();
+      closeProjectForm();
+      if (savedItem) {
+        const ok = await dbUpsertProject(savedItem);
+        showToast(ok ? 'Tersimpan online di Supabase!' : 'Tersimpan di browser ini.');
+      }
+    });
+
+    const _origNewsForm = document.getElementById('news-form');
+    const _clonedNewsForm = _origNewsForm.cloneNode(true);
+    _origNewsForm.parentNode.replaceChild(_clonedNewsForm, _origNewsForm);
+    document.getElementById('news-cancel-btn').addEventListener('click', closeNewsModal);
+    document.getElementById('n-image-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        tempNewsImage = await readAndCompressImage(file, 900, 0.78);
+        syncNewsPreview();
+      } catch (err) { showToast('Gagal memuat foto berita.'); }
+    });
+    document.getElementById('n-image-clear-btn').addEventListener('click', () => {
+      tempNewsImage = '';
+      document.getElementById('n-image-file').value = '';
+      syncNewsPreview();
+    });
+    _clonedNewsForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-news-id').value;
+      const payload = {
+        title: document.getElementById('n-title').value.trim(),
+        tag: document.getElementById('n-tag').value,
+        date: document.getElementById('n-date').value.trim(),
+        body: document.getElementById('n-body').value.trim(),
+        image: tempNewsImage || ''
+      };
+      let savedNews = null;
+      if (editId) {
+        const idx = NEWS.findIndex(x => x.id === editId);
+        if (idx !== -1) { NEWS[idx] = { ...NEWS[idx], ...payload }; savedNews = NEWS[idx]; }
+      } else {
+        savedNews = { id: 'news-' + Date.now(), ...payload };
+        NEWS.unshift(savedNews);
+      }
+      saveNews();
+      renderNews();
+      closeNewsModal();
+      if (savedNews) {
+        const ok = await dbUpsertNews(savedNews);
+        showToast(ok ? 'Berita langsung tayang online!' : 'Berita tersimpan di browser ini.');
+      }
+    });
+
+    // Also delete news from Supabase when clicked
+    const _origRenderNews = renderNews;
+    renderNews = function() {
+      _origRenderNews();
+      const grid = document.getElementById('news-grid');
+      if (!grid) return;
+      grid.querySelectorAll('.n-del-btn').forEach(b => {
+        const id = b.dataset.ndel;
+        b.addEventListener('click', () => { dbDeleteNews(id); });
+      });
+    };
+
+    async function loadFromSupabase() {
+      if (!sb) { setDbBadge('Mode Lokal (Offline)', false); return; }
+      try {
+        // Check existing session
+        const { data: sessData } = await sb.auth.getSession();
+        if (sessData && sessData.session) {
+          isAdmin = true;
+        }
+
+        // Load projects
+        const { data: projData, error: pErr } = await sb.from('projects').select('*').order('created_at', { ascending: false });
+        if (!pErr && Array.isArray(projData) && projData.length > 0) {
+          PROJECTS = projData;
+          saveProjects();
+        }
+
+        // Load news
+        const { data: newsData, error: nErr } = await sb.from('news').select('*').order('created_at', { ascending: false });
+        if (!nErr && Array.isArray(newsData) && newsData.length > 0) {
+          NEWS = newsData;
+          saveNews();
+        }
+
+        // Load profile photo
+        const { data: settingData, error: sErr } = await sb.from('site_settings').select('value').eq('key', 'profile_photo').maybeSingle();
+        if (!sErr && settingData && typeof settingData.value === 'string') {
+          PROFILE_PHOTO = settingData.value;
+          try { localStorage.setItem(STORAGE_KEY_PROFILE, PROFILE_PHOTO); } catch (e) {}
+        }
+
+        setDbBadge('Online (Supabase)', true);
+      } catch (err) {
+        setDbBadge('Mode Lokal (Offline)', false);
+      }
+      renderProfilePhoto();
+      renderNews();
+      syncAdminUI();
+      updateStats();
+    }
+
+    // Init
+    renderProfilePhoto();
+    renderNews();
+    renderFilters();
+    renderProjects();
+    updateStats();
+    updatePhLab();
+    if (window.lucide) lucide.createIcons();
+    loadFromSupabase();
+  </script>
+</body>
+</html>
