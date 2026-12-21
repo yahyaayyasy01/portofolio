@@ -38,6 +38,23 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.25);
       cursor: pointer;
     }
+    .modal-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(5, 150, 105, 0.45) transparent;
+    }
+    .modal-scroll::-webkit-scrollbar { width: 6px; }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(5, 150, 105, 0.45);
+      border-radius: 9999px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(5, 150, 105, 0.7);
+    }
+    .modal-scroll::-webkit-scrollbar-track { background: transparent; }
   </style>
 </head>
 <body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 transition-colors duration-300">
@@ -429,21 +446,22 @@
   </footer>
 
   <!-- Detail Modal -->
-  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="w-full max-w-lg overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-      <div id="modal-banner" class="relative flex h-40 items-center justify-center p-6 text-white">
-        <button id="modal-close" type="button" aria-label="Tutup" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/25 text-white hover:bg-black/40 transition">
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div id="modal-banner" class="relative flex h-40 shrink-0 items-center justify-center p-6 text-white">
+        <button id="modal-close" type="button" aria-label="Tutup" class="absolute right-3.5 top-3.5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 transition">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
         <div id="modal-icon-wrap" class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"></div>
       </div>
-      <div class="p-6">
+
+      <div class="modal-scroll min-h-0 flex-1 p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="modal-category" class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-lime-300"></span>
           <span id="modal-date" class="text-xs text-stone-500 dark:text-stone-400"></span>
         </div>
-        <h3 id="modal-title" class="mt-3 text-xl font-extrabold"></h3>
-        <p id="modal-desc" class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300"></p>
+        <h3 id="modal-title" class="mt-3 text-xl font-extrabold leading-snug"></h3>
+        <p id="modal-desc" class="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-stone-600 dark:text-stone-300"></p>
         <div class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-stone-50 p-3.5 text-xs dark:bg-stone-800/60">
           <div>
             <p class="text-stone-500 dark:text-stone-400">Peran</p>
@@ -454,22 +472,23 @@
             <p id="modal-format" class="mt-0.5 font-semibold"></p>
           </div>
         </div>
-        <div class="mt-5 flex items-center justify-between gap-3">
-          <button id="modal-like-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold transition">
-            <i data-lucide="heart" class="h-4 w-4"></i>
-            <span>Sukai (<span id="modal-like-count">0</span>)</span>
-          </button>
-          <button id="modal-done-btn" type="button" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 transition">
-            Tutup
-          </button>
-        </div>
+      </div>
+
+      <div class="flex shrink-0 items-center justify-between gap-3 border-t border-stone-100 bg-white px-5 py-3.5 dark:border-stone-800 dark:bg-stone-900 sm:px-6">
+        <button id="modal-like-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold transition">
+          <i data-lucide="heart" class="h-4 w-4"></i>
+          <span>Sukai (<span id="modal-like-count">0</span>)</span>
+        </button>
+        <button id="modal-done-btn" type="button" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 transition">
+          Tutup
+        </button>
       </div>
     </div>
   </div>
 
   <!-- Admin Login Modal (Supabase Auth) -->
-  <div id="admin-pin-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
-    <div class="w-full max-w-sm rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+  <div id="admin-pin-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-scroll max-h-[90vh] w-full max-w-sm rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl dark:border-stone-800 dark:bg-stone-900 sm:p-6">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-lime-400">
@@ -498,97 +517,99 @@
   </div>
 
   <!-- Add / Edit Project Modal -->
-  <div id="admin-form-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
-    <div class="my-6 w-full max-w-xl rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-      <div class="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
+  <div id="admin-form-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
+    <div class="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex shrink-0 items-center justify-between border-b border-stone-100 px-5 py-4 dark:border-stone-800 sm:px-6">
         <h3 id="form-modal-title" class="text-lg font-extrabold">Tambah Proyek / Jurnal</h3>
         <button id="form-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <form id="admin-project-form" class="mt-4 space-y-3.5">
-        <input type="hidden" id="edit-project-id" />
-        <div>
-          <label for="f-title" class="mb-1 block text-xs font-semibold">Judul Proyek / Jurnal *</label>
-          <input id="f-title" type="text" required placeholder="Contoh: Uji pH Lahan Cabai Blok A" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
+      <form id="admin-project-form" class="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div class="modal-scroll min-h-0 flex-1 space-y-3.5 p-5 sm:p-6">
+          <input type="hidden" id="edit-project-id" />
           <div>
-            <label for="f-category" class="mb-1 block text-xs font-semibold">Kategori *</label>
-            <select id="f-category" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
-              <option value="Kimia">Kimia</option>
-              <option value="Pertanian">Pertanian</option>
-              <option value="Video & Konten">Video &amp; Konten</option>
-              <option value="Event">Event</option>
-            </select>
+            <label for="f-title" class="mb-1 block text-xs font-semibold">Judul Proyek / Jurnal *</label>
+            <input id="f-title" type="text" required placeholder="Contoh: Uji pH Lahan Cabai Blok A" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="f-category" class="mb-1 block text-xs font-semibold">Kategori *</label>
+              <select id="f-category" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+                <option value="Kimia">Kimia</option>
+                <option value="Pertanian">Pertanian</option>
+                <option value="Video & Konten">Video &amp; Konten</option>
+                <option value="Event">Event</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-date" class="mb-1 block text-xs font-semibold">Tanggal / Label *</label>
+              <input id="f-date" type="text" required placeholder="Contoh: Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            </div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="f-role" class="mb-1 block text-xs font-semibold">Peran</label>
+              <input id="f-role" type="text" placeholder="Contoh: Petani & Kreator" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            </div>
+            <div>
+              <label for="f-format" class="mb-1 block text-xs font-semibold">Format / Media</label>
+              <input id="f-format" type="text" placeholder="Contoh: Dokumentasi / Video 9:16" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            </div>
+          </div>
+          <div class="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/50 p-3.5 dark:border-emerald-800 dark:bg-emerald-950/25">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-bold text-emerald-900 dark:text-lime-300">Gambar / Foto Kartu (dari Galeri Perangkat)</label>
+              <button id="f-image-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Hapus foto</button>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-3">
+              <label for="f-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-800 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-100 dark:bg-stone-900 dark:text-lime-300 dark:ring-emerald-800 transition">
+                <i data-lucide="image" class="h-3.5 w-3.5"></i> Pilih dari Galeri
+              </label>
+              <input id="f-image-file" type="file" accept="image/*" class="hidden" />
+              <span id="f-image-status" class="text-[11px] text-stone-500 dark:text-stone-400">Opsional — jika kosong, kartu memakai ikon.</span>
+            </div>
+            <div id="f-image-preview-wrap" class="mt-3 hidden overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
+              <img id="f-image-preview" src="" alt="Preview kartu" class="h-36 w-full object-cover" />
+            </div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="f-icon" class="mb-1 block text-xs font-semibold">Ikon Kartu (cadangan jika tanpa foto)</label>
+              <select id="f-icon" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+                <option value="atom">Atom (Kimia)</option>
+                <option value="flask-conical">Tabung Lab (Eksperimen)</option>
+                <option value="test-tube-2">pH / Analisis Tanah</option>
+                <option value="sprout">Tunas (Pertanian)</option>
+                <option value="leaf">Daun (Organik)</option>
+                <option value="clapperboard">Video / Konten</option>
+                <option value="mic">Mic (Event / Seminar)</option>
+                <option value="layout-grid">Infografis / Desain</option>
+                <option value="book-open">Jurnal / Modul</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-gradient" class="mb-1 block text-xs font-semibold">Warna Kartu</label>
+              <select id="f-gradient" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+                <option value="from-emerald-700 to-teal-800">Zamrud - Teal</option>
+                <option value="from-lime-600 to-emerald-700">Lime - Hijau</option>
+                <option value="from-amber-600 to-emerald-700">Amber - Hijau</option>
+                <option value="from-sky-600 to-teal-700">Biru Langit - Teal</option>
+                <option value="from-orange-500 to-amber-600">Oranye - Amber</option>
+                <option value="from-teal-600 to-cyan-700">Teal - Cyan</option>
+              </select>
+            </div>
           </div>
           <div>
-            <label for="f-date" class="mb-1 block text-xs font-semibold">Tanggal / Label *</label>
-            <input id="f-date" type="text" required placeholder="Contoh: Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
-          </div>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label for="f-role" class="mb-1 block text-xs font-semibold">Peran</label>
-            <input id="f-role" type="text" placeholder="Contoh: Petani & Kreator" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            <label for="f-summary" class="mb-1 block text-xs font-semibold">Ringkasan Kartu (1–2 kalimat) *</label>
+            <textarea id="f-summary" rows="2" required placeholder="Ringkasan singkat yang muncul di kartu depan..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
           </div>
           <div>
-            <label for="f-format" class="mb-1 block text-xs font-semibold">Format / Media</label>
-            <input id="f-format" type="text" placeholder="Contoh: Dokumentasi / Video 9:16" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            <label for="f-detail" class="mb-1 block text-xs font-semibold">Detail Lengkap (muncul saat diklik)</label>
+            <textarea id="f-detail" rows="4" placeholder="Ceritakan hasil pengamatan, alat/bahan, atau tujuan proyek..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
           </div>
         </div>
-        <div class="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/50 p-3.5 dark:border-emerald-800 dark:bg-emerald-950/25">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="text-xs font-bold text-emerald-900 dark:text-lime-300">Gambar / Foto Kartu (dari Galeri Perangkat)</label>
-            <button id="f-image-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Hapus foto</button>
-          </div>
-          <div class="mt-2 flex flex-wrap items-center gap-3">
-            <label for="f-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-800 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-100 dark:bg-stone-900 dark:text-lime-300 dark:ring-emerald-800 transition">
-              <i data-lucide="image" class="h-3.5 w-3.5"></i> Pilih dari Galeri
-            </label>
-            <input id="f-image-file" type="file" accept="image/*" class="hidden" />
-            <span id="f-image-status" class="text-[11px] text-stone-500 dark:text-stone-400">Opsional — jika kosong, kartu memakai ikon.</span>
-          </div>
-          <div id="f-image-preview-wrap" class="mt-3 hidden overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
-            <img id="f-image-preview" src="" alt="Preview kartu" class="h-36 w-full object-cover" />
-          </div>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label for="f-icon" class="mb-1 block text-xs font-semibold">Ikon Kartu (cadangan jika tanpa foto)</label>
-            <select id="f-icon" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
-              <option value="atom">Atom (Kimia)</option>
-              <option value="flask-conical">Tabung Lab (Eksperimen)</option>
-              <option value="test-tube-2">pH / Analisis Tanah</option>
-              <option value="sprout">Tunas (Pertanian)</option>
-              <option value="leaf">Daun (Organik)</option>
-              <option value="clapperboard">Video / Konten</option>
-              <option value="mic">Mic (Event / Seminar)</option>
-              <option value="layout-grid">Infografis / Desain</option>
-              <option value="book-open">Jurnal / Modul</option>
-            </select>
-          </div>
-          <div>
-            <label for="f-gradient" class="mb-1 block text-xs font-semibold">Warna Kartu</label>
-            <select id="f-gradient" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
-              <option value="from-emerald-700 to-teal-800">Zamrud - Teal</option>
-              <option value="from-lime-600 to-emerald-700">Lime - Hijau</option>
-              <option value="from-amber-600 to-emerald-700">Amber - Hijau</option>
-              <option value="from-sky-600 to-teal-700">Biru Langit - Teal</option>
-              <option value="from-orange-500 to-amber-600">Oranye - Amber</option>
-              <option value="from-teal-600 to-cyan-700">Teal - Cyan</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label for="f-summary" class="mb-1 block text-xs font-semibold">Ringkasan Kartu (1–2 kalimat) *</label>
-          <textarea id="f-summary" rows="2" required placeholder="Ringkasan singkat yang muncul di kartu depan..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
-        </div>
-        <div>
-          <label for="f-detail" class="mb-1 block text-xs font-semibold">Detail Lengkap (muncul saat diklik)</label>
-          <textarea id="f-detail" rows="3" placeholder="Ceritakan hasil pengamatan, alat/bahan, atau tujuan proyek..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
+        <div class="flex shrink-0 items-center justify-end gap-2 border-t border-stone-100 bg-white px-5 py-3.5 dark:border-stone-800 dark:bg-stone-900 sm:px-6">
           <button id="form-cancel-btn" type="button" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800 transition">Batal</button>
           <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition">Simpan</button>
         </div>
@@ -597,8 +618,8 @@
   </div>
 
   <!-- Profile Photo Modal -->
-  <div id="profile-photo-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="w-full max-w-md rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+  <div id="profile-photo-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
+    <div class="modal-scroll max-h-[90vh] w-full max-w-md rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl dark:border-stone-800 dark:bg-stone-900 sm:p-6">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">Ganti Foto Profil</h3>
         <button id="profile-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
@@ -623,48 +644,50 @@
   </div>
 
   <!-- Add / Edit News Modal -->
-  <div id="news-form-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true">
-    <div class="my-6 w-full max-w-lg rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-      <div class="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
+  <div id="news-form-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
+    <div class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex shrink-0 items-center justify-between border-b border-stone-100 px-5 py-4 dark:border-stone-800 sm:px-6">
         <h3 id="news-modal-title" class="text-lg font-extrabold">Tambah Berita / Postingan</h3>
         <button id="news-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <form id="news-form" class="mt-4 space-y-3.5">
-        <input type="hidden" id="edit-news-id" />
-        <div>
-          <label for="n-title" class="mb-1 block text-xs font-semibold">Judul Berita / Postingan *</label>
-          <input id="n-title" type="text" required placeholder="Contoh: Panen Perdana Cabai Rawit Organik" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
+      <form id="news-form" class="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div class="modal-scroll min-h-0 flex-1 space-y-3.5 p-5 sm:p-6">
+          <input type="hidden" id="edit-news-id" />
           <div>
-            <label for="n-tag" class="mb-1 block text-xs font-semibold">Label</label>
-            <select id="n-tag" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
-              <option value="Berita Lahan">Berita Lahan</option>
-              <option value="Update Lab">Update Lab</option>
-              <option value="Pengumuman">Pengumuman</option>
-              <option value="Konten Baru">Konten Baru</option>
-            </select>
+            <label for="n-title" class="mb-1 block text-xs font-semibold">Judul Berita / Postingan *</label>
+            <input id="n-title" type="text" required placeholder="Contoh: Panen Perdana Cabai Rawit Organik" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="n-tag" class="mb-1 block text-xs font-semibold">Label</label>
+              <select id="n-tag" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+                <option value="Berita Lahan">Berita Lahan</option>
+                <option value="Update Lab">Update Lab</option>
+                <option value="Pengumuman">Pengumuman</option>
+                <option value="Konten Baru">Konten Baru</option>
+              </select>
+            </div>
+            <div>
+              <label for="n-date" class="mb-1 block text-xs font-semibold">Tanggal *</label>
+              <input id="n-date" type="text" required placeholder="20 Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            </div>
           </div>
           <div>
-            <label for="n-date" class="mb-1 block text-xs font-semibold">Tanggal *</label>
-            <input id="n-date" type="text" required placeholder="20 Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            <label for="n-body" class="mb-1 block text-xs font-semibold">Isi Singkat *</label>
+            <textarea id="n-body" rows="4" required placeholder="Tulis kabar atau update terbaru..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-stone-300 p-3 dark:border-stone-700">
+            <label for="n-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-bold hover:bg-emerald-100 hover:text-emerald-800 dark:bg-stone-800 transition">
+              <i data-lucide="image" class="h-3.5 w-3.5"></i> Foto Berita (Opsional)
+            </label>
+            <input id="n-image-file" type="file" accept="image/*" class="hidden" />
+            <button id="n-image-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
+            <img id="n-image-preview" src="" alt="" class="hidden h-14 w-20 rounded-lg object-cover border border-stone-200 dark:border-stone-700" />
           </div>
         </div>
-        <div>
-          <label for="n-body" class="mb-1 block text-xs font-semibold">Isi Singkat *</label>
-          <textarea id="n-body" rows="3" required placeholder="Tulis kabar atau update terbaru..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-stone-300 p-3 dark:border-stone-700">
-          <label for="n-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-bold hover:bg-emerald-100 hover:text-emerald-800 dark:bg-stone-800 transition">
-            <i data-lucide="image" class="h-3.5 w-3.5"></i> Foto Berita (Opsional)
-          </label>
-          <input id="n-image-file" type="file" accept="image/*" class="hidden" />
-          <button id="n-image-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
-          <img id="n-image-preview" src="" alt="" class="hidden h-14 w-20 rounded-lg object-cover border border-stone-200 dark:border-stone-700" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
+        <div class="flex shrink-0 justify-end gap-2 border-t border-stone-100 bg-white px-5 py-3.5 dark:border-stone-800 dark:bg-stone-900 sm:px-6">
           <button id="news-cancel-btn" type="button" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800 transition">Batal</button>
           <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition">Simpan Postingan</button>
         </div>
@@ -673,8 +696,8 @@
   </div>
 
   <!-- Export JSON Modal -->
-  <div id="export-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="w-full max-w-xl rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+  <div id="export-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
+    <div class="modal-scroll max-h-[90vh] w-full max-w-xl rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl dark:border-stone-800 dark:bg-stone-900 sm:p-6">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">Export Data PROJECTS</h3>
         <button id="export-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
@@ -850,7 +873,7 @@
     }
     function getLikeCount(p) { return p.likes + (likedMap[p.id] ? 1 : 0); }
 
-    function showToast(msg) {
+    function showToast(msg, ms = 2600) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       toast.classList.remove('hidden');
@@ -859,7 +882,7 @@
       window._toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 2400);
+      }, ms);
     }
 
     function updateStats() {
@@ -967,14 +990,14 @@
       const modalBanner = document.getElementById('modal-banner');
       const modalIconWrap = document.getElementById('modal-icon-wrap');
       if (p.image) {
-        modalBanner.className = 'relative flex h-52 items-center justify-center overflow-hidden bg-stone-900 text-white';
+        modalBanner.className = 'relative flex h-44 shrink-0 items-center justify-center overflow-hidden bg-stone-900 text-white sm:h-52';
         modalBanner.style.backgroundImage = `url(${p.image})`;
         modalBanner.style.backgroundSize = 'cover';
         modalBanner.style.backgroundPosition = 'center';
         modalIconWrap.classList.add('hidden');
       } else {
         modalBanner.style.backgroundImage = '';
-        modalBanner.className = `relative flex h-40 items-center justify-center bg-gradient-to-br ${p.gradient} p-6 text-white`;
+        modalBanner.className = `relative flex h-36 shrink-0 items-center justify-center bg-gradient-to-br ${p.gradient} p-6 text-white sm:h-40`;
         modalIconWrap.classList.remove('hidden');
         modalIconWrap.innerHTML = `<i data-lucide="${p.icon}" class="h-8 w-8"></i>`;
       }
@@ -988,6 +1011,9 @@
       const modal = document.getElementById('project-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      const scrollArea = modal.querySelector('.overflow-y-auto');
+      if (scrollArea) scrollArea.scrollTop = 0;
       if (window.lucide) lucide.createIcons();
     }
 
@@ -996,6 +1022,7 @@
       const modal = document.getElementById('project-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
     }
 
     // Mini Lab: pH Tanah
@@ -1204,7 +1231,11 @@
           isAdmin = true;
           closePinModal();
           syncAdminUI();
+          if (pErr || nErr || sErr) {
+          setDbBadge('Perlu Cek Izin SQL', false);
+        } else {
           setDbBadge('Online (Supabase)', true);
+        }
           showToast('Berhasil login Mode Admin!');
           document.getElementById('proyek').scrollIntoView({ behavior: 'smooth' });
         }
@@ -1414,7 +1445,7 @@
       const file = e.target.files[0];
       if (!file) return;
       try {
-        currentFormImage = await readAndCompressImage(file, 900, 0.78);
+        currentFormImage = await readAndCompressImage(file, 720, 0.72);
         syncFormImagePreview();
       } catch (err) {
         showToast('Gagal memuat gambar dari galeri.');
@@ -1448,7 +1479,7 @@
       const file = e.target.files[0];
       if (!file) return;
       try {
-        currentFormImage = await readAndCompressImage(file, 900, 0.78);
+        currentFormImage = await readAndCompressImage(file, 720, 0.72);
         syncFormImagePreview();
       } catch (err) { showToast('Gagal memuat gambar dari galeri.'); }
     });
@@ -1596,7 +1627,7 @@
       const file = e.target.files[0];
       if (!file) return;
       try {
-        tempNewsImage = await readAndCompressImage(file, 900, 0.78);
+        tempNewsImage = await readAndCompressImage(file, 720, 0.72);
         syncNewsPreview();
       } catch (err) { showToast('Gagal memuat foto berita.'); }
     });
@@ -1666,7 +1697,7 @@
     }
 
     async function dbUpsertProject(item) {
-      if (!sb || !isAdmin) return false;
+      if (!sb || !isAdmin) return { ok: false, error: 'Belum login Admin Supabase.' };
       try {
         const { error } = await sb.from('projects').upsert({
           id: item.id,
@@ -1682,9 +1713,9 @@
           detail: item.detail || '',
           likes: Number(item.likes || 0)
         });
-        if (error) { showToast('Gagal simpan online: ' + error.message); return false; }
-        return true;
-      } catch (e) { return false; }
+        if (error) return { ok: false, error: error.message || 'Gagal simpan ke tabel projects.' };
+        return { ok: true };
+      } catch (e) { return { ok: false, error: e.message || 'Gagal terhubung ke Supabase.' }; }
     }
 
     async function dbDeleteProject(id) {
@@ -1693,7 +1724,7 @@
     }
 
     async function dbUpsertNews(item) {
-      if (!sb || !isAdmin) return false;
+      if (!sb || !isAdmin) return { ok: false, error: 'Belum login Admin Supabase.' };
       try {
         const { error } = await sb.from('news').upsert({
           id: item.id,
@@ -1703,9 +1734,9 @@
           body: item.body,
           image: item.image || ''
         });
-        if (error) { showToast('Gagal simpan berita online: ' + error.message); return false; }
-        return true;
-      } catch (e) { return false; }
+        if (error) return { ok: false, error: error.message || 'Gagal simpan berita.' };
+        return { ok: true };
+      } catch (e) { return { ok: false, error: e.message || 'Gagal terhubung ke Supabase.' }; }
     }
 
     async function dbDeleteNews(id) {
@@ -1714,12 +1745,12 @@
     }
 
     async function dbSaveProfile(photoData) {
-      if (!sb || !isAdmin) return false;
+      if (!sb || !isAdmin) return { ok: false, error: 'Belum login Admin Supabase.' };
       try {
         const { error } = await sb.from('site_settings').upsert({ key: 'profile_photo', value: photoData || '' });
-        if (error) { showToast('Gagal simpan foto profil online: ' + error.message); return false; }
-        return true;
-      } catch (e) { return false; }
+        if (error) return { ok: false, error: error.message || 'Gagal simpan foto profil.' };
+        return { ok: true };
+      } catch (e) { return { ok: false, error: e.message || 'Gagal terhubung ke Supabase.' }; }
     }
 
     // Wrap deleteProject, profile save, project save, news save to sync online automatically
@@ -1736,9 +1767,10 @@
       PROFILE_PHOTO = tempProfilePhoto;
       try { localStorage.setItem(STORAGE_KEY_PROFILE, PROFILE_PHOTO); } catch (e) {}
       renderProfilePhoto();
-      const ok = await dbSaveProfile(PROFILE_PHOTO);
+      const res = await dbSaveProfile(PROFILE_PHOTO);
       closeProfileModal();
-      showToast(ok ? 'Foto profil tersimpan online di Supabase!' : 'Foto profil diperbarui di browser ini.');
+      if (res.ok) showToast('Foto profil tersimpan online di Supabase!');
+      else showToast('Gagal simpan foto: ' + res.error, 6000);
     });
 
     const _origProjForm = document.getElementById('admin-project-form');
@@ -1748,7 +1780,7 @@
       const file = e.target.files[0];
       if (!file) return;
       try {
-        currentFormImage = await readAndCompressImage(file, 900, 0.78);
+        currentFormImage = await readAndCompressImage(file, 720, 0.72);
         syncFormImagePreview();
       } catch (err) { showToast('Gagal memuat gambar dari galeri.'); }
     });
@@ -1791,8 +1823,9 @@
       updateStats();
       closeProjectForm();
       if (savedItem) {
-        const ok = await dbUpsertProject(savedItem);
-        showToast(ok ? 'Tersimpan online di Supabase!' : 'Tersimpan di browser ini.');
+        const res = await dbUpsertProject(savedItem);
+        if (res.ok) showToast('Proyek / jurnal tersimpan online di Supabase!');
+        else showToast('Gagal simpan online: ' + res.error, 6000);
       }
     });
 
@@ -1804,7 +1837,7 @@
       const file = e.target.files[0];
       if (!file) return;
       try {
-        tempNewsImage = await readAndCompressImage(file, 900, 0.78);
+        tempNewsImage = await readAndCompressImage(file, 720, 0.72);
         syncNewsPreview();
       } catch (err) { showToast('Gagal memuat foto berita.'); }
     });
@@ -1835,8 +1868,9 @@
       renderNews();
       closeNewsModal();
       if (savedNews) {
-        const ok = await dbUpsertNews(savedNews);
-        showToast(ok ? 'Berita langsung tayang online!' : 'Berita tersimpan di browser ini.');
+        const res = await dbUpsertNews(savedNews);
+        if (res.ok) showToast('Berita langsung tayang online!');
+        else showToast('Gagal simpan berita: ' + res.error, 6000);
       }
     });
 
@@ -1891,6 +1925,27 @@
       syncAdminUI();
       updateStats();
     }
+
+    // Body scroll lock helper for ALL modals (mobile & desktop)
+    const ALL_MODAL_IDS = ['project-modal', 'admin-pin-modal', 'admin-form-modal', 'profile-photo-modal', 'news-form-modal', 'export-modal'];
+    function syncBodyScrollLock() {
+      const anyOpen = ALL_MODAL_IDS.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+      document.body.classList.toggle('overflow-hidden', anyOpen);
+    }
+    ALL_MODAL_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(() => {
+        syncBodyScrollLock();
+        if (!el.classList.contains('hidden')) {
+          const sc = el.querySelector('.modal-scroll');
+          if (sc) sc.scrollTop = 0;
+        }
+      }).observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
 
     // Init
     renderProfilePhoto();
