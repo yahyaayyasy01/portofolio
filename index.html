@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
   <title>Yahya Ayyasy — Pendidikan Kimia &amp; Petani Gen Z</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -56,8 +56,49 @@
     }
     .modal-scroll::-webkit-scrollbar-track { background: transparent; }
   </style>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--daun:#0f3d2e;--lime:#c6f24e;--kabut:#f2f7ef;--ph:linear-gradient(90deg,#e5484d,#f5873b,#f5d13d,#63c155,#22b3a6,#3b82c4,#7656c8)}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+    body{background:var(--kabut)}
+    h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+    section{scroll-margin-top:76px}
+    main h2{font-size:clamp(1.8rem,4vw,2.6rem)!important;line-height:1.15}
+    body>header::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--ph)}
+
+    /* Hero: ladang di malam hari + pola molekul */
+    #beranda{background:radial-gradient(circle at 85% 10%,#2c7a4b 0,transparent 45%),var(--daun);color:#fff;padding-top:5rem;padding-bottom:8rem;isolation:isolate}
+    #beranda>.pointer-events-none{display:none}
+    #beranda::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 1l27 16v32L28 65 1 49V17zM28 65v32' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E")}
+    #beranda::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--kabut);clip-path:polygon(0 70%,25% 30%,50% 65%,75% 20%,100% 55%,100% 100%,0 100%)}
+    #beranda h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;color:#fff}
+    #beranda h1 span{color:var(--lime)!important;text-decoration:none}
+    #beranda .lg\:col-span-7>p{color:#d5e8da}
+    #beranda .lg\:col-span-7>div:first-child{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:var(--lime)}
+    #beranda a[href="#proyek"]{background:var(--lime);color:var(--daun);box-shadow:0 5px 0 #7fa32a;border-radius:999px}
+    #beranda a[href="#lab-tanah"]{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);border-radius:999px}
+    #beranda a:hover{transform:translateY(-2px)}
+    #beranda a{transition:transform .2s}
+    #beranda .grid-cols-3{border-color:rgba(255,255,255,.18)}
+    #beranda .grid-cols-3 p:first-child{color:var(--lime);font-family:'Bricolage Grotesque';font-size:2.1rem}
+    #beranda .grid-cols-3 p+p{color:#b9d3c1}
+    #beranda .lg\:col-span-5>div{transform:rotate(2.5deg);transition:transform .35s;color:#1c1917;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+    #beranda .lg\:col-span-5>div:hover{transform:none}
+
+    /* Kartu & tombol */
+    main .card-lift{border-radius:1.5rem;position:relative;overflow:hidden}
+    main .card-lift::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--ph);opacity:0;transition:opacity .25s;z-index:2}
+    main .card-lift:hover{box-shadow:0 24px 40px -22px rgba(15,61,46,.45)}
+    main .card-lift:hover::before{opacity:1}
+    #lab-tanah{background-image:linear-gradient(rgba(31,122,77,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,77,.08) 1px,transparent 1px);background-size:28px 28px}
+    #lab-tanah h2::after{content:"";display:block;width:180px;height:8px;margin:.6rem auto 0;border-radius:9px;background:var(--ph)}
+    main input:not([type=range]),main textarea,main select{border-radius:.9rem}
+    :focus-visible{outline:3px solid #65a30d;outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#beranda .lg\:col-span-5>div{transform:none}}
+  </style>
 </head>
-<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 transition-colors duration-300">
+<body class="bg-stone-50 text-stone-900 transition-colors duration-300">
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-emerald-950 px-4 py-3 text-sm font-medium text-white shadow-xl">
@@ -66,49 +107,43 @@
   </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/85 backdrop-blur-md dark:border-stone-800 dark:bg-stone-950/85">
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="#beranda" class="flex items-center gap-2.5 text-base font-bold tracking-tight">
         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-lime-300 shadow-sm">
           <i data-lucide="sprout" class="h-5 w-5"></i>
         </span>
-        <span>Yahya<span class="text-emerald-700 dark:text-lime-400">.labtani</span></span>
+        <span>Yahya<span class="text-emerald-700">.labtani</span></span>
       </a>
 
-      <nav class="hidden items-center gap-6 text-sm font-medium text-stone-600 dark:text-stone-300 md:flex">
-        <a href="#beranda" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Beranda</a>
-        <a href="#dua-dunia" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Dua Dunia</a>
-        <a href="#proyek" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Proyek</a>
-        <a href="#berita" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Berita</a>
-        <a href="#lab-tanah" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Cek pH Tanah</a>
-        <a href="#kontak" class="hover:text-emerald-700 dark:hover:text-lime-400 transition">Kontak</a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-stone-600 md:flex">
+        <a href="#beranda" class="hover:text-emerald-700 transition">Beranda</a>
+        <a href="#dua-dunia" class="hover:text-emerald-700 transition">Dua Dunia</a>
+        <a href="#proyek" class="hover:text-emerald-700 transition">Proyek</a>
+        <a href="#lab-tanah" class="hover:text-emerald-700 transition">Cek pH Tanah</a>
+        <a href="#kontak" class="hover:text-emerald-700 transition">Kontak</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="theme-toggle" type="button" aria-label="Ganti tema" class="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 dark:border-stone-800 dark:text-stone-300 dark:hover:bg-stone-800 transition">
-          <i data-lucide="moon" class="h-4 w-4 dark:hidden"></i>
-          <i data-lucide="sun" class="hidden h-4 w-4 dark:block"></i>
-        </button>
-        <button id="admin-toggle-btn" type="button" aria-label="Admin" title="Admin" class="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-emerald-600 hover:text-emerald-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 transition">
+        <button id="admin-toggle-btn" type="button" aria-label="Admin" title="Admin" class="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-emerald-600 hover:text-emerald-700 transition">
           <i data-lucide="shield-check" class="h-4 w-4"></i>
         </button>
         <a href="#kontak" class="hidden rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 transition sm:inline-flex">
           Kolaborasi
         </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Buka menu" class="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 text-stone-700 dark:border-stone-800 dark:text-stone-200 md:hidden">
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu" class="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 text-stone-700 md:hidden">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden border-t border-stone-200 bg-white px-4 py-3 dark:border-stone-800 dark:bg-stone-950 md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-stone-200 bg-white px-4 py-3 md:hidden">
       <div class="flex flex-col gap-1.5 text-sm font-medium">
-        <a href="#beranda" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Beranda</a>
-        <a href="#dua-dunia" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Dua Dunia</a>
-        <a href="#proyek" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Proyek</a>
-        <a href="#berita" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Berita</a>
-        <a href="#lab-tanah" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Cek pH Tanah</a>
-        <a href="#kontak" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-900">Kontak</a>
+        <a href="#beranda" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100">Beranda</a>
+        <a href="#dua-dunia" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100">Dua Dunia</a>
+        <a href="#proyek" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100">Proyek</a>
+        <a href="#lab-tanah" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100">Cek pH Tanah</a>
+        <a href="#kontak" class="mobile-link rounded-lg px-3 py-2 hover:bg-stone-100">Kontak</a>
       </div>
     </div>
   </header>
@@ -121,15 +156,15 @@
 
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <div class="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 dark:border-emerald-700/50 dark:bg-emerald-950/60 dark:text-lime-300">
+          <div class="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
             <span class="h-2 w-2 rounded-full bg-lime-500"></span>
             Pendidikan Kimia &times; Petani Gen Z
           </div>
 
           <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            Dari <span class="text-emerald-700 dark:text-lime-400">laboratorium kimia</span> langsung ke <span class="underline decoration-lime-400 decoration-4 underline-offset-4">lahan tani modern</span>.
+            Dari <span class="text-emerald-700">laboratorium kimia</span> langsung ke <span class="underline decoration-lime-400 decoration-4 underline-offset-4">lahan tani modern</span>.
           </h1>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-stone-600 dark:text-stone-300 sm:text-lg">
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
             Halo, saya <strong>Yahya Ayyasy</strong> — mahasiswa Pendidikan Kimia sekaligus petani Gen Z. Saya membagikan edukasi kimia yang mudah dipahami, eksperimen nutrisi tanah, dan dokumentasi bertani berbasis sains.
           </p>
 
@@ -138,31 +173,31 @@
               Jelajahi Karya &amp; Jurnal
               <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
             </a>
-            <a href="#lab-tanah" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-800 hover:border-emerald-600 hover:text-emerald-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 transition">
+            <a href="#lab-tanah" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-800 hover:border-emerald-600 hover:text-emerald-700 transition">
               <i data-lucide="test-tube-2" class="h-4 w-4"></i>
               Coba Cek pH Tanah
             </a>
           </div>
 
-          <div class="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-stone-200 pt-6 dark:border-stone-800">
+          <div class="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-stone-200 pt-6">
             <div>
-              <p id="stat-projects" class="text-2xl font-extrabold text-emerald-700 dark:text-lime-400">6</p>
-              <p class="text-xs text-stone-500 dark:text-stone-400">Proyek &amp; Jurnal</p>
+              <p id="stat-projects" class="text-2xl font-extrabold text-emerald-700">6</p>
+              <p class="text-xs text-stone-500">Proyek &amp; Jurnal</p>
             </div>
             <div>
-              <p class="text-2xl font-extrabold text-emerald-700 dark:text-lime-400">2</p>
-              <p class="text-xs text-stone-500 dark:text-stone-400">Bidang Utama</p>
+              <p class="text-2xl font-extrabold text-emerald-700">2</p>
+              <p class="text-xs text-stone-500">Bidang Utama</p>
             </div>
             <div>
-              <p id="stat-likes" class="text-2xl font-extrabold text-emerald-700 dark:text-lime-400">0</p>
-              <p class="text-xs text-stone-500 dark:text-stone-400">Apresiasi</p>
+              <p id="stat-likes" class="text-2xl font-extrabold text-emerald-700">0</p>
+              <p class="text-xs text-stone-500">Apresiasi</p>
             </div>
           </div>
         </div>
 
         <!-- Identity Emblem Card (SVG, ready to swap with real photo) -->
         <div class="lg:col-span-5">
-          <div class="mx-auto max-w-sm rounded-3xl border border-stone-200 bg-white p-5 shadow-xl shadow-stone-200/70 dark:border-stone-800 dark:bg-stone-900 dark:shadow-none">
+          <div class="mx-auto max-w-sm rounded-3xl border border-stone-200 bg-white p-5 shadow-xl shadow-stone-200/70">
             <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-800 via-emerald-900 to-stone-950 p-8 text-center text-white">
               <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-lime-400/20 blur-xl"></div>
               <div id="hero-avatar-wrap" class="relative mx-auto mb-4 flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border border-white/15 bg-white/10 backdrop-blur-sm">
@@ -183,9 +218,9 @@
                 <span class="rounded-full bg-white/15 px-2.5 py-1 text-lime-200">Motion Edu</span>
               </div>
             </div>
-            <div class="mt-4 flex items-center justify-between px-1 text-xs text-stone-500 dark:text-stone-400">
+            <div class="mt-4 flex items-center justify-between px-1 text-xs text-stone-500">
               <span>Status: Aktif berkarya &amp; bertani</span>
-              <span class="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-lime-400">
+              <span class="inline-flex items-center gap-1 font-semibold text-emerald-700">
                 <i data-lucide="map-pin" class="h-3.5 w-3.5"></i> Indonesia
               </span>
             </div>
@@ -195,45 +230,63 @@
     </section>
 
     <!-- Dua Dunia -->
-    <section id="dua-dunia" class="border-t border-stone-200/80 bg-white py-14 dark:border-stone-800/80 dark:bg-stone-900/40 sm:py-16">
+    <section id="dua-dunia" class="border-t border-stone-200/80 bg-white py-14 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="mb-10 max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Dua Dunia, Satu Misi</p>
+        <div class="mb-8 max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Dua Dunia, Satu Misi</p>
           <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Sains kimia bertemu praktik lapangan</h2>
-          <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">Bertani bukan cuma soal mencangkul, dan kimia bukan cuma rumus di papan tulis.</p>
+          <p class="mt-1.5 text-xs text-stone-500">Klik kartu di bawah untuk melihat detailnya.</p>
         </div>
 
-        <div class="grid gap-6 md:grid-cols-2">
-          <!-- Card 1: Pendidikan Kimia -->
-          <div class="card-lift rounded-3xl border border-emerald-200/80 bg-emerald-50/50 p-7 dark:border-emerald-900/60 dark:bg-emerald-950/20">
-            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-sm">
-              <i data-lucide="flask-conical" class="h-6 w-6"></i>
+        <div class="grid gap-5 md:grid-cols-2">
+          <!-- Card 1: Pendidikan Kimia (logo + title only until clicked) -->
+          <div class="rounded-3xl border border-emerald-200/80 bg-emerald-50/50 transition hover:border-emerald-400">
+            <button type="button" data-world-toggle="kimia" aria-expanded="false" class="world-toggle-btn flex w-full items-center justify-between gap-4 p-6 text-left sm:p-7">
+              <div class="flex items-center gap-4">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-sm">
+                  <i data-lucide="flask-conical" class="h-7 w-7"></i>
+                </div>
+                <h3 class="text-xl font-extrabold tracking-tight">Pendidikan Kimia</h3>
+              </div>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-emerald-800 shadow-sm transition-transform duration-200" data-world-chevron="kimia">
+                <i data-lucide="chevron-down" class="h-5 w-5"></i>
+              </span>
+            </button>
+            <div id="world-detail-kimia" class="hidden border-t border-emerald-200/70 px-6 pb-6 pt-4 sm:px-7">
+              <p class="text-sm leading-relaxed text-stone-600">
+                Menyederhanakan konsep kimia dasar jadi video animasi, infografis, dan modul ajar agar pelajar lebih cepat paham.
+              </p>
+              <ul class="mt-4 space-y-2.5 text-sm text-stone-700">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-600"></i> Video motion graphics materi kimia (ikatan ion, asam-basa)</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-600"></i> Slide presentasi &amp; LKPD visual interaktif</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-600"></i> Eksperimen sederhana berbasis bahan sekitar</li>
+              </ul>
             </div>
-            <h3 class="text-xl font-bold">Pendidikan Kimia</h3>
-            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-              Menyederhanakan konsep kimia dasar jadi video animasi, infografis, dan modul ajar agar pelajar lebih cepat paham.
-            </p>
-            <ul class="mt-5 space-y-2.5 text-sm text-stone-700 dark:text-stone-200">
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-600 dark:text-lime-400"></i> Video motion graphics materi kimia (ikatan ion, asam-basa)</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-600 dark:text-lime-400"></i> Slide presentasi &amp; LKPD visual interaktif</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-600 dark:text-lime-400"></i> Eksperimen sederhana berbasis bahan sekitar</li>
-            </ul>
           </div>
 
-          <!-- Card 2: Petani Gen Z -->
-          <div class="card-lift rounded-3xl border border-lime-300/70 bg-lime-50/60 p-7 dark:border-lime-900/60 dark:bg-lime-950/15">
-            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-lime-500 text-stone-950 shadow-sm">
-              <i data-lucide="leaf" class="h-6 w-6"></i>
+          <!-- Card 2: Petani Gen Z (logo + title only until clicked) -->
+          <div class="rounded-3xl border border-lime-300/70 bg-lime-50/60 transition hover:border-lime-500">
+            <button type="button" data-world-toggle="tani" aria-expanded="false" class="world-toggle-btn flex w-full items-center justify-between gap-4 p-6 text-left sm:p-7">
+              <div class="flex items-center gap-4">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-lime-500 text-stone-950 shadow-sm">
+                  <i data-lucide="leaf" class="h-7 w-7"></i>
+                </div>
+                <h3 class="text-xl font-extrabold tracking-tight">Petani Gen Z</h3>
+              </div>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-emerald-800 shadow-sm transition-transform duration-200" data-world-chevron="tani">
+                <i data-lucide="chevron-down" class="h-5 w-5"></i>
+              </span>
+            </button>
+            <div id="world-detail-tani" class="hidden border-t border-lime-300/60 px-6 pb-6 pt-4 sm:px-7">
+              <p class="text-sm leading-relaxed text-stone-600">
+                Mengelola lahan dengan pendekatan terukur: cek pH tanah, seimbangkan unsur hara N-P-K, dan bagikan prosesnya ke media sosial.
+              </p>
+              <ul class="mt-4 space-y-2.5 text-sm text-stone-700">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-700"></i> Analisis pH &amp; kesuburan tanah secara praktis</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-700"></i> Fermentasi pupuk organik cair (POC) &amp; kompos</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-700"></i> Konten edukasi pertanian modern untuk anak muda</li>
+              </ul>
             </div>
-            <h3 class="text-xl font-bold">Petani Gen Z</h3>
-            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-              Mengelola lahan dengan pendekatan terukur: cek pH tanah, seimbangkan unsur hara N-P-K, dan bagikan prosesnya ke media sosial.
-            </p>
-            <ul class="mt-5 space-y-2.5 text-sm text-stone-700 dark:text-stone-200">
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-700 dark:text-lime-400"></i> Analisis pH &amp; kesuburan tanah secara praktis</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-700 dark:text-lime-400"></i> Fermentasi pupuk organik cair (POC) &amp; kompos</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-emerald-700 dark:text-lime-400"></i> Konten edukasi pertanian modern untuk anak muda</li>
-            </ul>
           </div>
         </div>
       </div>
@@ -244,22 +297,22 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Portofolio &amp; Jurnal</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Portofolio &amp; Jurnal</p>
             <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Karya Kimia &amp; Catatan Lahan</h2>
-            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">Kartu Ikatan Ion dari karyamu; kartu lain adalah contoh siap edit di dalam kode.</p>
+            <p class="mt-1 text-xs text-stone-500">Kartu Ikatan Ion dari karyamu; kartu lain adalah contoh siap edit di dalam kode.</p>
           </div>
           <div id="filter-bar" class="flex flex-wrap gap-2"></div>
         </div>
 
         <!-- Admin Toolbar (visible only in Admin Mode) -->
-        <div id="admin-toolbar" class="mt-6 hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-300 bg-emerald-50/90 p-4 dark:border-emerald-800 dark:bg-emerald-950/50">
-          <div class="flex items-center gap-2.5 text-sm font-bold text-emerald-900 dark:text-lime-300">
+        <div id="admin-toolbar" class="mt-6 hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-300 bg-emerald-50/90 p-4">
+          <div class="flex items-center gap-2.5 text-sm font-bold text-emerald-900">
             <i data-lucide="shield-check" class="h-4 w-4"></i>
             <span>Mode Admin Aktif</span>
-            <span id="db-status-badge" class="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-stone-900 dark:text-lime-300">Menghubungkan...</span>
+            <span id="db-status-badge" class="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">Menghubungkan...</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="admin-profile-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-stone-900 dark:text-lime-300 transition">
+            <button id="admin-profile-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition">
               <i data-lucide="image-plus" class="h-3.5 w-3.5"></i>
               Ganti Foto Profil
             </button>
@@ -267,63 +320,53 @@
               <i data-lucide="plus" class="h-3.5 w-3.5"></i>
               Tambah Proyek
             </button>
-            <button id="admin-add-news-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-lime-500 px-3.5 py-2 text-xs font-bold text-stone-950 hover:bg-lime-400 transition">
-              <i data-lucide="newspaper" class="h-3.5 w-3.5"></i>
-              Tambah Berita
-            </button>
-            <button id="admin-download-html-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100 dark:bg-emerald-900/40 dark:text-lime-300 transition">
+            <button id="admin-download-html-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition">
               <i data-lucide="download" class="h-3.5 w-3.5"></i>
               Unduh Web Terbaru
             </button>
-            <button id="admin-export-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 transition">
+            <button id="admin-export-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 transition">
               <i data-lucide="copy" class="h-3.5 w-3.5"></i>
               Salin JSON
             </button>
-            <button id="admin-reset-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:border-rose-400 hover:text-rose-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 transition">
+            <button id="admin-reset-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:border-rose-400 hover:text-rose-600 transition">
               <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
               Reset
             </button>
-            <button id="admin-logout-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3 py-2 text-xs font-semibold text-white hover:bg-stone-800 dark:bg-stone-700 transition">
+            <button id="admin-logout-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3 py-2 text-xs font-semibold text-white hover:bg-stone-800 transition">
               Keluar
             </button>
           </div>
         </div>
 
-        <div id="projects-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
-      </div>
-    </section>
-
-    <!-- Berita & Postingan Terbaru -->
-    <section id="berita" class="border-t border-stone-200/80 bg-stone-100/60 py-14 dark:border-stone-800/80 dark:bg-stone-950 sm:py-16">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Update Terbaru</p>
-            <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Berita &amp; Postingan</h2>
-            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">Catatan kegiatan terbaru dari lab kimia maupun perkembangan lahan.</p>
+        <!-- Admin Quick Scroll List (1 frame tunggal, scroll mulus) -->
+        <div id="admin-projects-manager" class="mt-4 hidden rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Kelola Daftar Proyek &amp; Jurnal</p>
+            <span id="admin-list-count" class="text-[11px] text-stone-500"></span>
           </div>
-          <button id="news-admin-quick-add" type="button" class="hidden items-center gap-1.5 self-start rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition sm:self-auto">
-            <i data-lucide="plus" class="h-3.5 w-3.5"></i> Postingan Baru
-          </button>
+          <div id="admin-all-list" class="modal-scroll max-h-[240px] space-y-2 pr-1"></div>
         </div>
 
-        <div id="news-grid" class="mt-8 grid gap-5 md:grid-cols-3"></div>
+        <!-- Satu Frame Portofolio & Jurnal (tampil 3 awal, sisanya cukup scroll naik-turun di frame ini) -->
+        <div id="projects-scroll-frame" class="modal-scroll mt-6 max-h-[430px] pr-1.5 sm:max-h-[460px]">
+          <div id="projects-grid" class="grid gap-6 pb-2 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
       </div>
     </section>
 
     <!-- Interactive Mini-Tool: Cek Cepat pH Tanah -->
-    <section id="lab-tanah" class="border-t border-stone-200/80 bg-white py-14 dark:border-stone-800/80 dark:bg-stone-900/40 sm:py-16">
+    <section id="lab-tanah" class="border-t border-stone-200/80 bg-white py-14 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="mb-8 max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Mini Lab Interaktif</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Mini Lab Interaktif</p>
           <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Cek Cepat pH Tanah &amp; Rekomendasi Kimia</h2>
-          <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">Pilih tanaman dan geser nilai pH tanah untuk melihat status keasaman dan langkah penanganan awalnya.</p>
+          <p class="mt-2 text-sm text-stone-600">Pilih tanaman dan geser nilai pH tanah untuk melihat status keasaman dan langkah penanganan awalnya.</p>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-12">
-          <div class="rounded-3xl border border-stone-200 bg-stone-50 p-6 dark:border-stone-800 dark:bg-stone-900 lg:col-span-5">
-            <label for="crop-select" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Pilih Tanaman</label>
-            <select id="crop-select" class="mt-2 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+          <div class="rounded-3xl border border-stone-200 bg-stone-50 p-6 lg:col-span-5">
+            <label for="crop-select" class="block text-xs font-bold uppercase tracking-wider text-stone-500">Pilih Tanaman</label>
+            <select id="crop-select" class="mt-2 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-emerald-600">
               <option value="cabai">Cabai Merah (Ideal pH 6.0 – 6.8)</option>
               <option value="padi">Padi Sawah (Ideal pH 5.5 – 6.5)</option>
               <option value="tomat">Tomat (Ideal pH 6.0 – 6.8)</option>
@@ -332,39 +375,39 @@
 
             <div class="mt-6">
               <div class="flex items-center justify-between">
-                <label for="ph-slider" class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Nilai pH Tanah</label>
+                <label for="ph-slider" class="text-xs font-bold uppercase tracking-wider text-stone-500">Nilai pH Tanah</label>
                 <span id="ph-value" class="rounded-lg bg-emerald-700 px-2.5 py-1 text-sm font-extrabold text-white">6.2</span>
               </div>
               <input id="ph-slider" type="range" min="4.0" max="8.5" step="0.1" value="6.2" class="mt-3 h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-gradient-to-r from-rose-500 via-lime-400 to-indigo-500" />
-              <div class="mt-1.5 flex justify-between text-[11px] font-medium text-stone-500 dark:text-stone-400">
+              <div class="mt-1.5 flex justify-between text-[11px] font-medium text-stone-500">
                 <span>4.0 (Sangat Asam)</span>
                 <span>7.0 (Netral)</span>
                 <span>8.5 (Basa)</span>
               </div>
             </div>
 
-            <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
+            <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900">
               <strong>Prinsip Kimia:</strong> Pada tanah terlalu asam (banyak ion H⁺), unsur fosfor (P) mudah terikat sehingga sulit diserap akar.
             </div>
           </div>
 
-          <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 lg:col-span-7">
+          <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-7">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="ph-badge" class="rounded-full px-3.5 py-1 text-xs font-bold">Ideal</span>
-              <span id="ph-ideal-range" class="text-xs font-medium text-stone-500 dark:text-stone-400">Target ideal: pH 6.0 – 6.8</span>
+              <span id="ph-ideal-range" class="text-xs font-medium text-stone-500">Target ideal: pH 6.0 – 6.8</span>
             </div>
 
             <h3 id="ph-status-title" class="mt-3 text-2xl font-extrabold">Kondisi Tanah Optimal</h3>
-            <p id="ph-advice" class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300"></p>
+            <p id="ph-advice" class="mt-2 text-sm leading-relaxed text-stone-600"></p>
 
             <div class="mt-6 grid gap-3 sm:grid-cols-2">
-              <div class="rounded-2xl bg-stone-50 p-4 dark:bg-stone-800/60">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Tindakan / Bahan Kimia</p>
-                <p id="ph-remedy" class="mt-1 text-sm font-bold text-stone-900 dark:text-white"></p>
+              <div class="rounded-2xl bg-stone-50 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Tindakan / Bahan Kimia</p>
+                <p id="ph-remedy" class="mt-1 text-sm font-bold text-stone-900"></p>
               </div>
-              <div class="rounded-2xl bg-stone-50 p-4 dark:bg-stone-800/60">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Fokus Unsur Hara (NPK)</p>
-                <p id="ph-npk" class="mt-1 text-sm font-bold text-stone-900 dark:text-white"></p>
+              <div class="rounded-2xl bg-stone-50 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Fokus Unsur Hara (NPK)</p>
+                <p id="ph-npk" class="mt-1 text-sm font-bold text-stone-900"></p>
               </div>
             </div>
             <p class="mt-4 text-[11px] text-stone-400">Catatan: Panduan umum edukasi. Untuk dosis presisi di lahan luas, lakukan uji tanah dengan pH meter atau lab setempat.</p>
@@ -377,57 +420,57 @@
     <section id="kontak" class="py-14 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="mx-auto max-w-3xl text-center">
-          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-400">Kontak &amp; Kolaborasi</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Kontak &amp; Kolaborasi</p>
           <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Ngobrol soal kimia, konten, atau pertanian</h2>
-          <p class="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+          <p class="mt-3 text-sm leading-relaxed text-stone-600">
             Terbuka untuk kolaborasi edukasi, diskusi media belajar, berbagi pengalaman tani muda, atau proyek desain konten. Pilih jalur di bawah untuk langsung terhubung:
           </p>
         </div>
 
         <div class="mx-auto mt-9 grid max-w-4xl gap-5 sm:grid-cols-3">
           <!-- Email -->
-          <div class="card-lift flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+          <div class="card-lift flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
             <div>
-              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-lime-400">
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
                 <i data-lucide="mail" class="h-6 w-6"></i>
               </div>
               <h3 class="text-base font-bold">Email</h3>
-              <p id="email-text" class="mt-1 break-all text-xs text-stone-500 dark:text-stone-400">yahyaayyasy2605@gmail.com</p>
+              <p id="email-text" class="mt-1 break-all text-xs text-stone-500">yahyaayyasy2605@gmail.com</p>
             </div>
             <div class="mt-5 flex items-center gap-2">
               <a href="mailto:yahyaayyasy2605@gmail.com" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 transition">
                 Kirim Email
                 <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
               </a>
-              <button id="copy-email-btn" type="button" class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs font-semibold text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 transition">
+              <button id="copy-email-btn" type="button" class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs font-semibold text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 transition">
                 Salin
               </button>
             </div>
           </div>
 
           <!-- Instagram -->
-          <a href="https://www.instagram.com/masayyasy_26?gwpx=NmE2bzM5c3M2a2Rw&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="card-lift flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-sm hover:border-pink-400 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-pink-500/60">
+          <a href="https://www.instagram.com/masayyasy_26?gwpx=NmE2bzM5c3M2a2Rw&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="card-lift flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-sm hover:border-pink-400">
             <div>
               <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500 via-pink-500 to-amber-500 text-white shadow-sm">
                 <i data-lucide="instagram" class="h-6 w-6"></i>
               </div>
               <h3 class="text-base font-bold">Instagram</h3>
-              <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">@masayyasy_26</p>
+              <p class="mt-1 text-xs text-stone-500">@masayyasy_26</p>
             </div>
-            <span class="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-stone-900 px-3 py-2.5 text-xs font-bold text-white hover:bg-stone-800 dark:bg-stone-800 transition">
+            <span class="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-stone-900 px-3 py-2.5 text-xs font-bold text-white hover:bg-stone-800 transition">
               Buka Instagram
               <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
             </span>
           </a>
 
           <!-- WhatsApp -->
-          <a href="https://wa.me/6282252869251?s=p" target="_blank" rel="noopener noreferrer" class="card-lift flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-sm hover:border-emerald-500 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-lime-400/60">
+          <a href="https://wa.me/6282252869251?s=p" target="_blank" rel="noopener noreferrer" class="card-lift flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-sm hover:border-emerald-500">
             <div>
               <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500 text-white shadow-sm">
                 <i data-lucide="message-circle" class="h-6 w-6"></i>
               </div>
               <h3 class="text-base font-bold">WhatsApp</h3>
-              <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">+62 822-5286-9251</p>
+              <p class="mt-1 text-xs text-stone-500">+62 822-5286-9251</p>
             </div>
             <span class="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 transition">
               Chat WhatsApp
@@ -439,7 +482,7 @@
     </section>
   </main>
 
-  <footer class="border-t border-stone-200 bg-white py-6 text-xs text-stone-500 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-400">
+  <footer class="border-t border-stone-200 bg-white py-6 text-xs text-stone-500">
     <div class="mx-auto flex max-w-6xl items-center justify-center px-4 text-center sm:px-6">
       <p>&copy; 2026 Yahya Ayyasy &bull; Pendidikan Kimia &amp; Petani Gen Z</p>
     </div>
@@ -447,7 +490,7 @@
 
   <!-- Detail Modal -->
   <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
+    <div class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl">
       <div id="modal-banner" class="relative flex h-40 shrink-0 items-center justify-center p-6 text-white">
         <button id="modal-close" type="button" aria-label="Tutup" class="absolute right-3.5 top-3.5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 transition">
           <i data-lucide="x" class="h-4 w-4"></i>
@@ -457,24 +500,24 @@
 
       <div class="modal-scroll min-h-0 flex-1 p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="modal-category" class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-lime-300"></span>
-          <span id="modal-date" class="text-xs text-stone-500 dark:text-stone-400"></span>
+          <span id="modal-category" class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800"></span>
+          <span id="modal-date" class="text-xs text-stone-500"></span>
         </div>
         <h3 id="modal-title" class="mt-3 text-xl font-extrabold leading-snug"></h3>
-        <p id="modal-desc" class="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-stone-600 dark:text-stone-300"></p>
-        <div class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-stone-50 p-3.5 text-xs dark:bg-stone-800/60">
+        <p id="modal-desc" class="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-stone-600"></p>
+        <div class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-stone-50 p-3.5 text-xs">
           <div>
-            <p class="text-stone-500 dark:text-stone-400">Peran</p>
+            <p class="text-stone-500">Peran</p>
             <p id="modal-role" class="mt-0.5 font-semibold"></p>
           </div>
           <div>
-            <p class="text-stone-500 dark:text-stone-400">Format</p>
+            <p class="text-stone-500">Format</p>
             <p id="modal-format" class="mt-0.5 font-semibold"></p>
           </div>
         </div>
       </div>
 
-      <div class="flex shrink-0 items-center justify-between gap-3 border-t border-stone-100 bg-white px-5 py-3.5 dark:border-stone-800 dark:bg-stone-900 sm:px-6">
+      <div class="flex shrink-0 items-center justify-between gap-3 border-t border-stone-100 bg-white px-5 py-3.5 sm:px-6">
         <button id="modal-like-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold transition">
           <i data-lucide="heart" class="h-4 w-4"></i>
           <span>Sukai (<span id="modal-like-count">0</span>)</span>
@@ -488,27 +531,27 @@
 
   <!-- Admin Login Modal (Supabase Auth) -->
   <div id="admin-pin-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
-    <div class="modal-scroll max-h-[90vh] w-full max-w-sm rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl dark:border-stone-800 dark:bg-stone-900 sm:p-6">
+    <div class="modal-scroll max-h-[90vh] w-full max-w-sm rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl sm:p-6">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-lime-400">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
             <i data-lucide="lock" class="h-4 w-4"></i>
           </span>
           <h3 id="pin-modal-title" class="text-lg font-extrabold">Login Mode Admin</h3>
         </div>
-        <button id="pin-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+        <button id="pin-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <p class="mt-2 text-xs text-stone-500 dark:text-stone-400">Masuk dengan akun email &amp; password Supabase yang sudah kamu buat. Perubahan akan langsung tersimpan online untuk semua pengunjung.</p>
+      <p class="mt-2 text-xs text-stone-500">Masuk dengan akun email &amp; password Supabase yang sudah kamu buat. Perubahan akan langsung tersimpan online untuk semua pengunjung.</p>
       <form id="admin-pin-form" class="mt-4 space-y-3">
         <div>
           <label for="admin-email-input" class="mb-1 block text-xs font-semibold">Email Admin</label>
-          <input id="admin-email-input" type="email" required value="yahyaayyasy2605@gmail.com" placeholder="email@gmail.com" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-stone-700 dark:bg-stone-950" />
+          <input id="admin-email-input" type="email" required value="yahyaayyasy2605@gmail.com" placeholder="email@gmail.com" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20" />
         </div>
         <div>
           <label for="admin-pin-input" class="mb-1 block text-xs font-semibold">Password Admin</label>
-          <input id="admin-pin-input" type="password" required placeholder="Masukkan password Supabase" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-stone-700 dark:bg-stone-950" />
+          <input id="admin-pin-input" type="password" required placeholder="Masukkan password Supabase" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20" />
         </div>
         <p id="admin-pin-error" class="hidden text-xs font-semibold text-rose-600">Email atau password salah. Pastikan akun sudah terkonfirmasi di Supabase.</p>
         <button id="admin-login-submit-btn" type="submit" class="w-full rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 transition">Masuk Admin</button>
@@ -518,10 +561,10 @@
 
   <!-- Add / Edit Project Modal -->
   <div id="admin-form-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
-    <div class="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-      <div class="flex shrink-0 items-center justify-between border-b border-stone-100 px-5 py-4 dark:border-stone-800 sm:px-6">
+    <div class="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl">
+      <div class="flex shrink-0 items-center justify-between border-b border-stone-100 px-5 py-4 sm:px-6">
         <h3 id="form-modal-title" class="text-lg font-extrabold">Tambah Proyek / Jurnal</h3>
-        <button id="form-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+        <button id="form-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
@@ -530,12 +573,12 @@
           <input type="hidden" id="edit-project-id" />
           <div>
             <label for="f-title" class="mb-1 block text-xs font-semibold">Judul Proyek / Jurnal *</label>
-            <input id="f-title" type="text" required placeholder="Contoh: Uji pH Lahan Cabai Blok A" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            <input id="f-title" type="text" required placeholder="Contoh: Uji pH Lahan Cabai Blok A" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600" />
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
               <label for="f-category" class="mb-1 block text-xs font-semibold">Kategori *</label>
-              <select id="f-category" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <select id="f-category" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600">
                 <option value="Kimia">Kimia</option>
                 <option value="Pertanian">Pertanian</option>
                 <option value="Video & Konten">Video &amp; Konten</option>
@@ -544,39 +587,39 @@
             </div>
             <div>
               <label for="f-date" class="mb-1 block text-xs font-semibold">Tanggal / Label *</label>
-              <input id="f-date" type="text" required placeholder="Contoh: Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+              <input id="f-date" type="text" required placeholder="Contoh: Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600" />
             </div>
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
               <label for="f-role" class="mb-1 block text-xs font-semibold">Peran</label>
-              <input id="f-role" type="text" placeholder="Contoh: Petani & Kreator" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+              <input id="f-role" type="text" placeholder="Contoh: Petani & Kreator" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600" />
             </div>
             <div>
               <label for="f-format" class="mb-1 block text-xs font-semibold">Format / Media</label>
-              <input id="f-format" type="text" placeholder="Contoh: Dokumentasi / Video 9:16" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+              <input id="f-format" type="text" placeholder="Contoh: Dokumentasi / Video 9:16" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600" />
             </div>
           </div>
-          <div class="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/50 p-3.5 dark:border-emerald-800 dark:bg-emerald-950/25">
+          <div class="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/50 p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-xs font-bold text-emerald-900 dark:text-lime-300">Gambar / Foto Kartu (dari Galeri Perangkat)</label>
+              <label class="text-xs font-bold text-emerald-900">Gambar / Foto Kartu (dari Galeri Perangkat)</label>
               <button id="f-image-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Hapus foto</button>
             </div>
             <div class="mt-2 flex flex-wrap items-center gap-3">
-              <label for="f-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-800 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-100 dark:bg-stone-900 dark:text-lime-300 dark:ring-emerald-800 transition">
+              <label for="f-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-800 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-100 transition">
                 <i data-lucide="image" class="h-3.5 w-3.5"></i> Pilih dari Galeri
               </label>
               <input id="f-image-file" type="file" accept="image/*" class="hidden" />
-              <span id="f-image-status" class="text-[11px] text-stone-500 dark:text-stone-400">Opsional — jika kosong, kartu memakai ikon.</span>
+              <span id="f-image-status" class="text-[11px] text-stone-500">Opsional — jika kosong, kartu memakai ikon.</span>
             </div>
-            <div id="f-image-preview-wrap" class="mt-3 hidden overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
+            <div id="f-image-preview-wrap" class="mt-3 hidden overflow-hidden rounded-xl border border-stone-200">
               <img id="f-image-preview" src="" alt="Preview kartu" class="h-36 w-full object-cover" />
             </div>
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
               <label for="f-icon" class="mb-1 block text-xs font-semibold">Ikon Kartu (cadangan jika tanpa foto)</label>
-              <select id="f-icon" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <select id="f-icon" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600">
                 <option value="atom">Atom (Kimia)</option>
                 <option value="flask-conical">Tabung Lab (Eksperimen)</option>
                 <option value="test-tube-2">pH / Analisis Tanah</option>
@@ -590,7 +633,7 @@
             </div>
             <div>
               <label for="f-gradient" class="mb-1 block text-xs font-semibold">Warna Kartu</label>
-              <select id="f-gradient" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <select id="f-gradient" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600">
                 <option value="from-emerald-700 to-teal-800">Zamrud - Teal</option>
                 <option value="from-lime-600 to-emerald-700">Lime - Hijau</option>
                 <option value="from-amber-600 to-emerald-700">Amber - Hijau</option>
@@ -602,15 +645,15 @@
           </div>
           <div>
             <label for="f-summary" class="mb-1 block text-xs font-semibold">Ringkasan Kartu (1–2 kalimat) *</label>
-            <textarea id="f-summary" rows="2" required placeholder="Ringkasan singkat yang muncul di kartu depan..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
+            <textarea id="f-summary" rows="2" required placeholder="Ringkasan singkat yang muncul di kartu depan..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600"></textarea>
           </div>
           <div>
             <label for="f-detail" class="mb-1 block text-xs font-semibold">Detail Lengkap (muncul saat diklik)</label>
-            <textarea id="f-detail" rows="4" placeholder="Ceritakan hasil pengamatan, alat/bahan, atau tujuan proyek..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
+            <textarea id="f-detail" rows="4" placeholder="Ceritakan hasil pengamatan, alat/bahan, atau tujuan proyek..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600"></textarea>
           </div>
         </div>
-        <div class="flex shrink-0 items-center justify-end gap-2 border-t border-stone-100 bg-white px-5 py-3.5 dark:border-stone-800 dark:bg-stone-900 sm:px-6">
-          <button id="form-cancel-btn" type="button" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800 transition">Batal</button>
+        <div class="flex shrink-0 items-center justify-end gap-2 border-t border-stone-100 bg-white px-5 py-3.5 sm:px-6">
+          <button id="form-cancel-btn" type="button" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 transition">Batal</button>
           <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition">Simpan</button>
         </div>
       </form>
@@ -619,16 +662,16 @@
 
   <!-- Profile Photo Modal -->
   <div id="profile-photo-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
-    <div class="modal-scroll max-h-[90vh] w-full max-w-md rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl dark:border-stone-800 dark:bg-stone-900 sm:p-6">
+    <div class="modal-scroll max-h-[90vh] w-full max-w-md rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl sm:p-6">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">Ganti Foto Profil</h3>
-        <button id="profile-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+        <button id="profile-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <p class="mt-1.5 text-xs text-stone-500 dark:text-stone-400">Pilih foto dari galeri HP atau komputer. Foto otomatis dikompres agar ringan di web.</p>
+      <p class="mt-1.5 text-xs text-stone-500">Pilih foto dari galeri HP atau komputer. Foto otomatis dikompres agar ringan di web.</p>
       <div class="mt-4 flex flex-col items-center gap-3">
-        <div id="profile-modal-preview" class="flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border-2 border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950">
+        <div id="profile-modal-preview" class="flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border-2 border-emerald-200 bg-emerald-50">
           <i data-lucide="user" class="h-10 w-10 text-emerald-600"></i>
         </div>
         <label for="profile-file-input" class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 transition">
@@ -636,19 +679,19 @@
         </label>
         <input id="profile-file-input" type="file" accept="image/*" class="hidden" />
       </div>
-      <div class="mt-5 flex items-center justify-between border-t border-stone-100 pt-4 dark:border-stone-800">
+      <div class="mt-5 flex items-center justify-between border-t border-stone-100 pt-4">
         <button id="profile-reset-btn" type="button" class="text-xs font-semibold text-rose-600 hover:underline">Pakai Ikon Bawaan</button>
-        <button id="profile-save-btn" type="button" class="rounded-xl bg-stone-900 px-5 py-2 text-sm font-bold text-white hover:bg-stone-800 dark:bg-emerald-700 transition">Simpan Foto</button>
+        <button id="profile-save-btn" type="button" class="rounded-xl bg-stone-900 px-5 py-2 text-sm font-bold text-white hover:bg-stone-800 transition">Simpan Foto</button>
       </div>
     </div>
   </div>
 
   <!-- Add / Edit News Modal -->
   <div id="news-form-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
-    <div class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-      <div class="flex shrink-0 items-center justify-between border-b border-stone-100 px-5 py-4 dark:border-stone-800 sm:px-6">
+    <div class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl">
+      <div class="flex shrink-0 items-center justify-between border-b border-stone-100 px-5 py-4 sm:px-6">
         <h3 id="news-modal-title" class="text-lg font-extrabold">Tambah Berita / Postingan</h3>
-        <button id="news-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+        <button id="news-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
@@ -657,12 +700,12 @@
           <input type="hidden" id="edit-news-id" />
           <div>
             <label for="n-title" class="mb-1 block text-xs font-semibold">Judul Berita / Postingan *</label>
-            <input id="n-title" type="text" required placeholder="Contoh: Panen Perdana Cabai Rawit Organik" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+            <input id="n-title" type="text" required placeholder="Contoh: Panen Perdana Cabai Rawit Organik" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600" />
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
               <label for="n-tag" class="mb-1 block text-xs font-semibold">Label</label>
-              <select id="n-tag" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950">
+              <select id="n-tag" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm outline-none focus:border-emerald-600">
                 <option value="Berita Lahan">Berita Lahan</option>
                 <option value="Update Lab">Update Lab</option>
                 <option value="Pengumuman">Pengumuman</option>
@@ -671,24 +714,24 @@
             </div>
             <div>
               <label for="n-date" class="mb-1 block text-xs font-semibold">Tanggal *</label>
-              <input id="n-date" type="text" required placeholder="20 Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950" />
+              <input id="n-date" type="text" required placeholder="20 Desember 2026" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600" />
             </div>
           </div>
           <div>
             <label for="n-body" class="mb-1 block text-xs font-semibold">Isi Singkat *</label>
-            <textarea id="n-body" rows="4" required placeholder="Tulis kabar atau update terbaru..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600 dark:border-stone-700 dark:bg-stone-950"></textarea>
+            <textarea id="n-body" rows="4" required placeholder="Tulis kabar atau update terbaru..." class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm outline-none focus:border-emerald-600"></textarea>
           </div>
-          <div class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-stone-300 p-3 dark:border-stone-700">
-            <label for="n-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-bold hover:bg-emerald-100 hover:text-emerald-800 dark:bg-stone-800 transition">
+          <div class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-stone-300 p-3">
+            <label for="n-image-file" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-bold hover:bg-emerald-100 hover:text-emerald-800 transition">
               <i data-lucide="image" class="h-3.5 w-3.5"></i> Foto Berita (Opsional)
             </label>
             <input id="n-image-file" type="file" accept="image/*" class="hidden" />
             <button id="n-image-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
-            <img id="n-image-preview" src="" alt="" class="hidden h-14 w-20 rounded-lg object-cover border border-stone-200 dark:border-stone-700" />
+            <img id="n-image-preview" src="" alt="" class="hidden h-14 w-20 rounded-lg object-cover border border-stone-200" />
           </div>
         </div>
-        <div class="flex shrink-0 justify-end gap-2 border-t border-stone-100 bg-white px-5 py-3.5 dark:border-stone-800 dark:bg-stone-900 sm:px-6">
-          <button id="news-cancel-btn" type="button" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800 transition">Batal</button>
+        <div class="flex shrink-0 justify-end gap-2 border-t border-stone-100 bg-white px-5 py-3.5 sm:px-6">
+          <button id="news-cancel-btn" type="button" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 transition">Batal</button>
           <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition">Simpan Postingan</button>
         </div>
       </form>
@@ -697,15 +740,15 @@
 
   <!-- Export JSON Modal -->
   <div id="export-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
-    <div class="modal-scroll max-h-[90vh] w-full max-w-xl rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl dark:border-stone-800 dark:bg-stone-900 sm:p-6">
+    <div class="modal-scroll max-h-[90vh] w-full max-w-xl rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl sm:p-6">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">Export Data PROJECTS</h3>
-        <button id="export-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+        <button id="export-close-btn" type="button" aria-label="Tutup" class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <p class="mt-1.5 text-xs text-stone-500 dark:text-stone-400">Salin JSON di bawah untuk mengganti nilai <code class="rounded bg-stone-100 px-1 dark:bg-stone-800">DEFAULT_PROJECTS</code> di file HTML agar perubahan tayang permanen untuk semua pengunjung.</p>
-      <textarea id="export-textarea" rows="10" readonly class="mt-3 w-full rounded-xl border border-stone-300 bg-stone-50 p-3 font-mono text-xs outline-none dark:border-stone-700 dark:bg-stone-950"></textarea>
+      <p class="mt-1.5 text-xs text-stone-500">Salin JSON di bawah untuk mengganti nilai <code class="rounded bg-stone-100 px-1">DEFAULT_PROJECTS</code> di file HTML agar perubahan tayang permanen untuk semua pengunjung.</p>
+      <textarea id="export-textarea" rows="10" readonly class="mt-3 w-full rounded-xl border border-stone-300 bg-stone-50 p-3 font-mono text-xs outline-none"></textarea>
       <div class="mt-4 flex justify-end gap-2">
         <button id="export-copy-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800 transition">
           <i data-lucide="copy" class="h-4 w-4"></i> Salin Semua
@@ -906,10 +949,10 @@
       bar.innerHTML = CATEGORIES.map(cat => {
         const active = cat === activeCategory;
         return `<button type="button" data-cat="${cat}" class="filter-btn rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-          active
-            ? 'bg-emerald-700 text-white shadow-sm'
-            : 'border border-stone-200 bg-white text-stone-700 hover:border-emerald-500 hover:text-emerald-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300'
-        }">${cat}</button>`;
+ active
+ ? 'bg-emerald-700 text-white shadow-sm'
+ : 'border border-stone-200 bg-white text-stone-700 hover:border-emerald-500 hover:text-emerald-700 '
+ }">${cat}</button>`;
       }).join('');
       bar.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -920,55 +963,108 @@
       });
     }
 
+    function buildProjectCardHTML(p) {
+      const liked = !!likedMap[p.id];
+      return `
+        <article class="card-lift flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
+          <div class="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br ${p.gradient} text-white">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.title}" class="h-full w-full object-cover" />`
+              : `<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"><i data-lucide="${p.icon}" class="h-7 w-7"></i></div>`
+            }
+            <span class="absolute left-3.5 top-3.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">${p.category}</span>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-[11px] font-medium text-stone-500">${p.date}</p>
+            <h3 class="mt-1 text-base font-bold leading-snug">${p.title}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-600">${p.summary}</p>
+            <div class="mt-4 flex items-center justify-between border-t border-stone-100 pt-3.5">
+              <button type="button" data-like-id="${p.id}" class="like-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+ liked ? 'bg-rose-50 text-rose-600 ' : 'text-stone-600 hover:bg-stone-100 '
+ }">
+                <i data-lucide="heart" class="h-3.5 w-3.5 ${liked ? 'fill-current' : ''}"></i>
+                <span>${getLikeCount(p)}</span>
+              </button>
+              <div class="flex items-center gap-2">
+                ${isAdmin ? `
+                  <button type="button" data-edit-id="${p.id}" title="Edit" class="edit-btn rounded-lg bg-amber-100 p-1.5 text-amber-800 hover:bg-amber-200 transition">
+                    <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
+                  </button>
+                  <button type="button" data-del-id="${p.id}" title="Hapus" class="del-btn rounded-lg bg-rose-100 p-1.5 text-rose-700 hover:bg-rose-200 transition">
+                    <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                  </button>
+                ` : ''}
+                <button type="button" data-view-id="${p.id}" class="view-btn inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition">
+                  Lihat Detail
+                  <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindProjectCardEvents(container) {
+      if (!container) return;
+      container.querySelectorAll('.like-btn').forEach(b => b.addEventListener('click', () => toggleLike(b.dataset.likeId)));
+      container.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => openModal(b.dataset.viewId)));
+      container.querySelectorAll('.edit-btn').forEach(b => b.addEventListener('click', () => openProjectForm(b.dataset.editId)));
+      container.querySelectorAll('.del-btn').forEach(b => b.addEventListener('click', () => deleteProject(b.dataset.delId)));
+    }
+
+    function buildAdminRowHTML(p) {
+      return `
+        <div class="flex items-center justify-between gap-3 rounded-xl border border-stone-200/80 bg-stone-50/70 px-3 py-2.5">
+          <div class="flex min-w-0 items-center gap-3">
+            ${p.image
+              ? `<img src="${p.image}" alt="" class="h-9 w-9 shrink-0 rounded-lg object-cover" />`
+              : `<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${p.gradient} text-white"><i data-lucide="${p.icon}" class="h-4 w-4"></i></div>`
+            }
+            <div class="min-w-0">
+              <p class="truncate text-xs font-bold text-stone-900">${p.title}</p>
+              <p class="truncate text-[11px] text-stone-500">${p.category} &bull; ${p.date}</p>
+            </div>
+          </div>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button type="button" data-edit-id="${p.id}" title="Edit" class="edit-btn rounded-lg bg-amber-100 px-2 py-1 text-[11px] font-bold text-amber-800 hover:bg-amber-200 transition">Edit</button>
+            <button type="button" data-del-id="${p.id}" title="Hapus" class="del-btn rounded-lg bg-rose-100 px-2 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-200 transition">Hapus</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminProjectList() {
+      const manager = document.getElementById('admin-projects-manager');
+      if (!manager) return;
+      manager.classList.toggle('hidden', !isAdmin);
+      if (!isAdmin) return;
+
+      const countEl = document.getElementById('admin-list-count');
+      const listEl = document.getElementById('admin-all-list');
+      if (countEl) {
+        countEl.textContent = PROJECTS.length > 3 ? `${PROJECTS.length} item • scroll ↓` : `${PROJECTS.length} item`;
+      }
+      if (listEl) {
+        listEl.innerHTML = PROJECTS.length
+          ? PROJECTS.map(buildAdminRowHTML).join('')
+          : `<p class="text-xs text-stone-500">Belum ada proyek atau jurnal.</p>`;
+        bindProjectCardEvents(listEl);
+      }
+    }
+
     function renderProjects() {
       const grid = document.getElementById('projects-grid');
       const list = activeCategory === 'Semua' ? PROJECTS : PROJECTS.filter(p => p.category === activeCategory);
-      grid.innerHTML = list.map(p => {
-        const liked = !!likedMap[p.id];
-        return `
-          <article class="card-lift flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
-            <div class="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br ${p.gradient} text-white">
-              ${p.image
-                ? `<img src="${p.image}" alt="${p.title}" class="h-full w-full object-cover" />`
-                : `<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"><i data-lucide="${p.icon}" class="h-7 w-7"></i></div>`
-              }
-              <span class="absolute left-3.5 top-3.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">${p.category}</span>
-            </div>
-            <div class="flex flex-1 flex-col p-5">
-              <p class="text-[11px] font-medium text-stone-500 dark:text-stone-400">${p.date}</p>
-              <h3 class="mt-1 text-base font-bold leading-snug">${p.title}</h3>
-              <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-600 dark:text-stone-400">${p.summary}</p>
-              <div class="mt-4 flex items-center justify-between border-t border-stone-100 pt-3.5 dark:border-stone-800">
-                <button type="button" data-like-id="${p.id}" class="like-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
-                  liked ? 'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400' : 'text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800'
-                }">
-                  <i data-lucide="heart" class="h-3.5 w-3.5 ${liked ? 'fill-current' : ''}"></i>
-                  <span>${getLikeCount(p)}</span>
-                </button>
-                <div class="flex items-center gap-2">
-                  ${isAdmin ? `
-                    <button type="button" data-edit-id="${p.id}" title="Edit" class="edit-btn rounded-lg bg-amber-100 p-1.5 text-amber-800 hover:bg-amber-200 dark:bg-amber-500/20 dark:text-amber-300 transition">
-                      <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
-                    </button>
-                    <button type="button" data-del-id="${p.id}" title="Hapus" class="del-btn rounded-lg bg-rose-100 p-1.5 text-rose-700 hover:bg-rose-200 dark:bg-rose-500/20 dark:text-rose-300 transition">
-                      <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
-                    </button>
-                  ` : ''}
-                  <button type="button" data-view-id="${p.id}" class="view-btn inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 dark:text-lime-400 transition">
-                    Lihat Detail
-                    <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
 
-      grid.querySelectorAll('.like-btn').forEach(b => b.addEventListener('click', () => toggleLike(b.dataset.likeId)));
-      grid.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => openModal(b.dataset.viewId)));
-      grid.querySelectorAll('.edit-btn').forEach(b => b.addEventListener('click', () => openProjectForm(b.dataset.editId)));
-      grid.querySelectorAll('.del-btn').forEach(b => b.addEventListener('click', () => deleteProject(b.dataset.delId)));
+      grid.innerHTML = list.length
+        ? list.map(buildProjectCardHTML).join('')
+        : `<p class="col-span-full text-sm text-stone-500">Belum ada proyek di kategori ini.</p>`;
+      bindProjectCardEvents(grid);
+
+
+
+      renderAdminProjectList();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -977,7 +1073,7 @@
       const btn = document.getElementById('modal-like-btn');
       document.getElementById('modal-like-count').textContent = getLikeCount(proj);
       btn.className = `inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${
-        liked ? 'border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-400' : 'border-stone-300 hover:border-rose-400 hover:text-rose-500 dark:border-stone-700'
+        liked ? 'border-rose-300 bg-rose-50 text-rose-600   ' : 'border-stone-300 hover:border-rose-400 hover:text-rose-500 '
       }`;
       const icon = btn.querySelector('svg, i');
       if (icon) icon.classList.toggle('fill-current', liked);
@@ -1049,19 +1145,19 @@
 
       if (ph < crop.min) {
         badge.textContent = 'Tanah Asam';
-        badge.className = 'rounded-full bg-rose-100 px-3.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300';
+        badge.className = 'rounded-full bg-rose-100 px-3.5 py-1 text-xs font-bold text-rose-700';
         title.textContent = `pH Terlalu Rendah untuk ${crop.name}`;
         advice.textContent = `Nilai pH ${ph.toFixed(1)} berada di bawah kisaran optimal. Ion H⁺ berlebih membuat unsur hara fosfor dan kalsium kurang tersedia bagi akar.`;
         remedy.textContent = 'Tambahkan kapur pertanian / Dolomit (CaMg(CO₃)₂) bertahap';
       } else if (ph > crop.max) {
         badge.textContent = 'Tanah Basa';
-        badge.className = 'rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300';
+        badge.className = 'rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-bold text-indigo-700';
         title.textContent = `pH Terlalu Tinggi untuk ${crop.name}`;
         advice.textContent = `Nilai pH ${ph.toFixed(1)} agak terlalu basa. Beberapa unsur mikro seperti besi (Fe) dan seng (Zn) bisa menjadi lebih sulit diserap tanaman.`;
         remedy.textContent = 'Tambahkan kompos organik matang atau sulfur (S) secara terukur';
       } else {
         badge.textContent = 'Ideal';
-        badge.className = 'rounded-full bg-lime-100 px-3.5 py-1 text-xs font-bold text-emerald-800 dark:bg-lime-500/20 dark:text-lime-300';
+        badge.className = 'rounded-full bg-lime-100 px-3.5 py-1 text-xs font-bold text-emerald-800';
         title.textContent = `Kondisi Tanah Optimal untuk ${crop.name}`;
         advice.textContent = `Nilai pH ${ph.toFixed(1)} pas di rentang ideal! Penyerapan unsur hara makro (N, P, K) dan mikro dapat berjalan maksimal.`;
         remedy.textContent = 'Pertahankan dengan kompos & pemantauan rutin';
@@ -1077,12 +1173,6 @@
     document.getElementById('modal-like-btn').addEventListener('click', () => { if (currentModalProjectId) toggleLike(currentModalProjectId); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-    const themeToggle = document.getElementById('theme-toggle');
-    try { if (localStorage.getItem('yahya_labtani_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
-    themeToggle.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('yahya_labtani_theme', dark ? 'dark' : 'light'); } catch (e) {}
-    });
 
     const mobileMenu = document.getElementById('mobile-menu');
     document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
@@ -1119,12 +1209,7 @@
         toolbar.classList.add('hidden');
         toolbar.classList.remove('flex');
         toggleBtn.title = 'Admin';
-        toggleBtn.className = 'flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-emerald-600 hover:text-emerald-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 transition';
-      }
-      const quickNews = document.getElementById('news-admin-quick-add');
-      if (quickNews) {
-        quickNews.classList.toggle('hidden', !isAdmin);
-        quickNews.classList.toggle('inline-flex', isAdmin);
+        toggleBtn.className = 'flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-emerald-600 hover:text-emerald-700 transition';
       }
       renderProjects();
       renderNews();
@@ -1231,11 +1316,7 @@
           isAdmin = true;
           closePinModal();
           syncAdminUI();
-          if (pErr || nErr || sErr) {
-          setDbBadge('Perlu Cek Izin SQL', false);
-        } else {
           setDbBadge('Online (Supabase)', true);
-        }
           showToast('Berhasil login Mode Admin!');
           document.getElementById('proyek').scrollIntoView({ behavior: 'smooth' });
         }
@@ -1538,24 +1619,23 @@
     }
 
     function renderNews() {
-      const grid = document.getElementById('news-grid');
-      if (!grid) return;
+      return; // Bagian Berita & Postingan telah dihapus
       if (NEWS.length === 0) {
         grid.innerHTML = `<p class="col-span-full text-sm text-stone-500">Belum ada berita. Aktifkan Mode Admin untuk menambah postingan.</p>`;
         return;
       }
       grid.innerHTML = NEWS.map(n => `
-        <article class="card-lift flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+        <article class="card-lift flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
           ${n.image ? `<img src="${n.image}" alt="${n.title}" class="h-40 w-full object-cover" />` : ''}
           <div class="flex flex-1 flex-col p-5">
             <div class="flex items-center justify-between gap-2 text-[11px]">
-              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-lime-300">${n.tag}</span>
-              <span class="text-stone-500 dark:text-stone-400">${n.date}</span>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-800">${n.tag}</span>
+              <span class="text-stone-500">${n.date}</span>
             </div>
             <h3 class="mt-2.5 text-base font-bold leading-snug">${n.title}</h3>
-            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-600 dark:text-stone-400">${n.body}</p>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-600">${n.body}</p>
             ${isAdmin ? `
-              <div class="mt-4 flex justify-end gap-2 border-t border-stone-100 pt-3 dark:border-stone-800">
+              <div class="mt-4 flex justify-end gap-2 border-t border-stone-100 pt-3">
                 <button type="button" data-nedit="${n.id}" class="n-edit-btn rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 hover:bg-amber-200">Edit</button>
                 <button type="button" data-ndel="${n.id}" class="n-del-btn rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-200">Hapus</button>
               </div>
@@ -1618,8 +1698,6 @@
       m.classList.remove('flex');
     }
 
-    document.getElementById('admin-add-news-btn').addEventListener('click', () => openNewsModal(null));
-    document.getElementById('news-admin-quick-add').addEventListener('click', () => openNewsModal(null));
     document.getElementById('news-close-btn').addEventListener('click', closeNewsModal);
     document.getElementById('news-cancel-btn').addEventListener('click', closeNewsModal);
     document.getElementById('news-form-modal').addEventListener('click', e => { if (e.target.id === 'news-form-modal') closeNewsModal(); });
@@ -1692,8 +1770,8 @@
       if (!el) return;
       el.textContent = text;
       el.className = ok
-        ? 'rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-900 dark:text-lime-300'
-        : 'rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+        ? 'rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800  '
+        : 'rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800  ';
     }
 
     async function dbUpsertProject(item) {
@@ -1875,16 +1953,7 @@
     });
 
     // Also delete news from Supabase when clicked
-    const _origRenderNews = renderNews;
-    renderNews = function() {
-      _origRenderNews();
-      const grid = document.getElementById('news-grid');
-      if (!grid) return;
-      grid.querySelectorAll('.n-del-btn').forEach(b => {
-        const id = b.dataset.ndel;
-        b.addEventListener('click', () => { dbDeleteNews(id); });
-      });
-    };
+
 
     async function loadFromSupabase() {
       if (!sb) { setDbBadge('Mode Lokal (Offline)', false); return; }
@@ -1945,6 +2014,20 @@
           if (sc) sc.scrollTop = 0;
         }
       }).observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+
+    // Dua Dunia click-to-reveal toggle (Pendidikan Kimia & Petani Gen Z)
+    document.querySelectorAll('.world-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.worldToggle;
+        const panel = document.getElementById('world-detail-' + key);
+        const chevron = document.querySelector(`[data-world-chevron="${key}"]`);
+        if (!panel) return;
+        const isOpen = !panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        if (chevron) chevron.classList.toggle('rotate-180', !isOpen);
+      });
     });
 
     // Init
